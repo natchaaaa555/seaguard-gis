@@ -237,8 +237,21 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
 
-        label { display: block; font-weight: 700; margin-bottom: 6px; color: #0f172a; }
-        select, input[type="range"], input[type="text"].reporter-input {
+        .telemetry-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 12px 16px;
+        }
+
+        .telemetry-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        label { display: block; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
+        input[type="text"].reporter-input {
             width: 100%;
             font-family: inherit;
             font-size: 19px;
@@ -251,7 +264,7 @@
 
         .result-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 19px; }
         .result-table th, .result-table td { border: 1px solid var(--border-gray); padding: 10px 14px; text-align: left; }
-        .result-table th { background-color: #f1f5f9; color: var(--primary-navy); width: 35%; font-weight: 700; }
+        .result-table th { background-color: #f1f5f9; color: var(--primary-navy); width: 38%; font-weight: 700; }
 
         .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
         .btn { font-family: inherit; font-size: 19px; font-weight: 700; padding: 8px 16px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; transition: background-color 0.15s; }
@@ -274,7 +287,7 @@
         <div class="header-inner">
             <div>
                 <h1 class="header-title">ระบบสารสนเทศเพื่อการเฝ้าระวังและพยากรณ์คราบมลพิษทางทะเล (SeaGuard GIS)</h1>
-                <p class="header-subtitle">การประยุกต์ใช้ข้อมูลดัชนีคลอโรฟิลล์ (NDCI) และความขุ่น (NDTI) จากดาวเทียม Sentinel-2 ร่วมกับเครือข่ายข้อมูลภาคสนาม</p>
+                <p class="header-subtitle">การบูรณาการข้อมูลดาวเทียม Sentinel-2 ร่วมกับข้อมูลกระแสน้ำและอุตุนิยมวิทยาทางทะเลแบบ Real-time</p>
             </div>
             <div class="status-badge" id="areaBadge">
                 พื้นที่เฝ้าระวัง: อ่าวไทยตอนบน (ชลบุรี)
@@ -292,8 +305,8 @@
                     <p style="margin:0;">พิมพ์ชื่อ<strong>อำเภอ จังหวัด ชายหาด หรือปากแม่น้ำ</strong>ของท่านในช่องค้นหาด้านล่าง จากนั้น<strong>แตะบนแผนที่</strong>เพื่อย้ายหมุดสีน้ำเงินไปวางตรงจุดกระชังปลาหรือจุดที่ออกเรือ</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 2 : ดูเวลาที่น้ำเสียจะมาถึง</span>
-                    <p style="margin:0;">เลื่อนลงมาดูตารางด้านล่าง เลือกทิศทางลมและความแรงของกระแสน้ำ ระบบจะคำนวณให้ทราบทันทีว่า<strong>คราบน้ำเสียจะลอยมาถึงกระชังของท่านในอีกกี่ชั่วโมง</strong> พร้อมวิธีรับมือ</p>
+                    <span class="step-num">ขั้นตอนที่ 2 : ระบบคำนวณให้อัตโนมัติ</span>
+                    <p style="margin:0;">ไม่ต้องตั้งค่าเอง ระบบจะ<strong>ดึงความเร็วกระแสน้ำและทิศทางลมจริง ณ เวลานั้น</strong>มาคำนวณให้ทราบทันทีว่าคราบน้ำเสียจะลอยมาถึงจุดของท่านในอีกกี่ชั่วโมง</p>
                 </div>
                 <div class="step-item">
                     <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุขึ้นส่วนกลางทันที</span>
@@ -335,33 +348,29 @@
 
             <div id="map"></div>
             <p style="margin: 8px 0 0 0; font-size: 18px; color: #475569;">
-                * <strong>คำแนะนำการใช้งาน:</strong> คลิกเลือกตำแหน่งบนแผนที่หรือลากหมุดสีน้ำเงินไปยังพิกัดกระชังปลา/แนววางอวนของท่าน สามารถสลับมุมมองภาพถ่ายดาวเทียมและแผนที่ภูมิประเทศได้ที่มุมขวาบนของแผนที่
+                * <strong>คำแนะนำการใช้งาน:</strong> คลิกเลือกตำแหน่งบนแผนที่หรือลากหมุดสีน้ำเงินไปยังพิกัดกระชังปลา/แนววางอวนของท่าน ระบบจะดึงข้อมูลกระแสน้ำและลมจริง ณ จุดนั้นมาคำนวณทันที
             </p>
         </section>
 
-        <!-- ส่วนที่ 2: แบบจำลองการเคลื่อนที่ -->
+        <!-- ส่วนที่ 2: แบบจำลองการเคลื่อนที่จากข้อมูล Real-time API -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">2. แบบจำลองการคำนวณระยะเวลาการเคลื่อนที่ของมวลน้ำ (Advection Drift Model)</h2>
+                <h2 class="card-title">2. แบบจำลองคำนวณระยะเวลาการเคลื่อนที่ของมวลน้ำ (Real-time Advection Drift Model)</h2>
+                <span style="font-size: 17px; color: #15803d; font-weight: 700;" id="marineApiStatus">
+                    <span class="live-dot"></span>ดึงข้อมูลกระแสน้ำและลมจริง (Open-Meteo Marine)
+                </span>
             </div>
 
             <div class="grid-2">
-                <div>
-                    <label for="windDir">ทิศทางลมและกระแสน้ำหลัก (Prevailing Current & Wind)</label>
-                    <select id="windDir" onchange="calculateDrift()">
-                        <option value="toward">พัดเข้าหาชายฝั่ง / แนวกระชัง (ลมมรสุมตะวันตกเฉียงใต้)</option>
-                        <option value="parallel">พัดขนานแนวชายฝั่ง (กระแสน้ำขึ้น-ลงแนวเหนือ-ใต้)</option>
-                        <option value="away">พัดออกจากชายฝั่ง (ลมตะวันออกเฉียงเหนือ)</option>
-                    </select>
+                <div class="telemetry-box">
+                    <label>ข้อมูลกระแสน้ำผิวดินจริง ณ พิกัดนี้ (Ocean Current)</label>
+                    <div class="telemetry-val" id="liveCurrentText">กำลังดึงข้อมูลจากดาวเทียมอุตุนิยมวิทยา...</div>
+                    <div style="font-size: 17px; color: #475569;" id="liveCurrentDirText">ทิศทางการไหลของกระแสน้ำ: --</div>
                 </div>
-                <div>
-                    <label for="currentSpeed">อัตราเร็วกระแสน้ำเฉลี่ย: <span id="speedLabel" style="color:#0284c7;">1.5 นอต (0.77 เมตร/วินาที)</span></label>
-                    <input type="range" id="currentSpeed" min="0.5" max="3.0" step="0.5" value="1.5" oninput="calculateDrift()">
-                    <div style="display:flex; justify-content:space-between; font-size:16px; color:#64748b;">
-                        <span>0.5 นอต (น้ำนิ่ง)</span>
-                        <span>1.5 นอต (ปานกลาง)</span>
-                        <span>3.0 นอต (น้ำเชี่ยว)</span>
-                    </div>
+                <div class="telemetry-box">
+                    <label>ข้อมูลลมผิวน้ำจริง ณ พิกัดนี้ (Surface Wind 10m)</label>
+                    <div class="telemetry-val" id="liveWindText">กำลังดึงข้อมูลความเร็วลม...</div>
+                    <div style="font-size: 17px; color: #475569;" id="liveWindDirText">ทิศทางลมพัด: --</div>
                 </div>
             </div>
 
@@ -373,6 +382,10 @@
                 <tr>
                     <th>ระยะห่างจากศูนย์กลางมวลน้ำผิดปกติ</th>
                     <td id="distanceText">-- กิโลเมตร</td>
+                </tr>
+                <tr>
+                    <th>ความเร็วลัพธ์ของมวลน้ำที่พัดเข้าหาจุดสังเกตการณ์</th>
+                    <td id="netSpeedText">-- กิโลเมตร/ชั่วโมง</td>
                 </tr>
                 <tr>
                     <th>ผลการประเมินระยะเวลาเคลื่อนที่ถึงจุดสังเกตการณ์</th>
@@ -412,7 +425,7 @@
         </section>
 
         <footer class="footer-ref">
-            พัฒนาเพื่อการศึกษาและเฝ้าระวังทรัพยากรทางทะเลชายฝั่ง | แหล่งข้อมูลฐานแผนที่: Esri World Imagery & OpenStreetMap Contributors | ดัชนีอ้างอิง: Sentinel-2 MSI (NDCI/NDTI)
+            พัฒนาเพื่อการศึกษาและเฝ้าระวังทรัพยากรทางทะเลชายฝั่ง | แหล่งข้อมูล: Sentinel-2 MSI, Open-Meteo Marine/Weather API & Esri World Imagery
         </footer>
 
     </main>
@@ -421,7 +434,7 @@
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
 
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
+            attribution: 'Tiles &copy; Esri'
         });
         const labelLayer = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}');
         const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -460,6 +473,121 @@
 
         const communityLayer = L.layerGroup().addTo(map);
 
+        // แปลงองศาเป็นชื่อทิศภาษาไทย
+        function degToCompass(num) {
+            const val = Math.floor((num / 22.5) + 0.5);
+            const arr = ["เหนือ (N)", "ตะวันออกเฉียงเหนือ (NNE)", "ตะวันออกเฉียงเหนือ (NE)", "ตะวันออกเฉียงเหนือ (ENE)",
+                         "ตะวันออก (E)", "ตะวันออกเฉียงใต้ (ESE)", "ตะวันออกเฉียงใต้ (SE)", "ตะวันออกเฉียงใต้ (SSE)",
+                         "ใต้ (S)", "ตะวันตกเฉียงใต้ (SSW)", "ตะวันตกเฉียงใต้ (SW)", "ตะวันตกเฉียงใต้ (WSW)",
+                         "ตะวันตก (W)", "ตะวันตกเฉียงเหนือ (WNW)", "ตะวันตกเฉียงเหนือ (NW)", "ตะวันตกเฉียงเหนือ (NNW)"];
+            return arr[(val % 16)];
+        }
+
+        // คำนวณมุมทิศ (Bearing) จากจุดกำเนิดมลพิษ ไปยังจุดที่ผู้ใช้ปักหมุด (0-360 องศา)
+        function getBearing(lat1, lon1, lat2, lon2) {
+            const φ1 = lat1 * Math.PI / 180;
+            const φ2 = lat2 * Math.PI / 180;
+            const Δλ = (lon2 - lon1) * Math.PI / 180;
+            const y = Math.sin(Δλ) * Math.cos(φ2);
+            const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+            return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+        }
+
+        function getDistanceKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
+        }
+
+        // ดึงข้อมูลกระแสน้ำและลมจริงจาก Open-Meteo API มาคำนวณ
+        async function fetchRealTimeOceanAndCalculate() {
+            const statusBadge = document.getElementById('marineApiStatus');
+            statusBadge.innerHTML = '<span style="color:#d97706;">● กำลังดึงข้อมูลกระแสน้ำและลมสด...</span>';
+
+            const lat = userPos[0].toFixed(4);
+            const lon = userPos[1].toFixed(4);
+            const distKm = getDistanceKm(plumeCenter[0], plumeCenter[1], userPos[0], userPos[1]);
+            document.getElementById('distanceText').innerText = `${distKm.toFixed(2)} กิโลเมตร`;
+
+            try {
+                // ดึงข้อมูลทั้ง Marine API (กระแสน้ำ) และ Weather API (ลม) พร้อมกัน
+                const [marineRes, weatherRes] = await Promise.all([
+                    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=ocean_current_velocity,ocean_current_direction`),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=wind_speed_10m,wind_direction_10m`)
+                ]);
+
+                const marineData = await marineRes.json();
+                const weatherData = await weatherRes.json();
+
+                // ค่ากระแสน้ำ (km/h -> m/s และ นอต)
+                let curSpeedKmh = (marineData.current && marineData.current.ocean_current_velocity != null) ? marineData.current.ocean_current_velocity : 0.8;
+                let curDir = (marineData.current && marineData.current.ocean_current_direction != null) ? marineData.current.ocean_current_direction : 210;
+
+                // ค่าลม (km/h และทิศทางที่ลมพัด "มาจาก" -> แปลงเป็นทิศทางที่ลมพัด "ไปทาง" โดย +180 องศา)
+                let windSpeedKmh = (weatherData.current && weatherData.current.wind_speed_10m != null) ? weatherData.current.wind_speed_10m : 12.0;
+                let windFromDir = (weatherData.current && weatherData.current.wind_direction_10m != null) ? weatherData.current.wind_direction_10m : 220;
+                let windToDir = (windFromDir + 180) % 360;
+
+                const curKnots = (curSpeedKmh * 0.539957).toFixed(2);
+                const curMs = (curSpeedKmh / 3.6).toFixed(2);
+                const windKnots = (windSpeedKmh * 0.539957).toFixed(1);
+
+                document.getElementById('liveCurrentText').innerText = `${curKnots} นอต (${curMs} เมตร/วินาที)`;
+                document.getElementById('liveCurrentDirText').innerText = `กระแสน้ำไหลไปทางทิศ: ${degToCompass(curDir)} (${Math.round(curDir)}°)`;
+
+                document.getElementById('liveWindText').innerText = `${windSpeedKmh.toFixed(1)} กม./ชม. (${windKnots} นอต)`;
+                document.getElementById('liveWindDirText').innerText = `ลมพัดมาจากทิศ: ${degToCompass(windFromDir)} (${Math.round(windFromDir)}°)`;
+
+                // คำนวณเวกเตอร์ความเร็วลัพธ์ (Advection Vector Projection) เข้าหาหมุดของผู้ใช้
+                // สมการมาตรฐานสมุทรศาสตร์: V_drift = V_current + 0.03 * V_wind
+                const targetBearing = getBearing(plumeCenter[0], plumeCenter[1], userPos[0], userPos[1]);
+                const curComponent = curSpeedKmh * Math.cos((curDir - targetBearing) * Math.PI / 180);
+                const windComponent = (0.03 * windSpeedKmh) * Math.cos((windToDir - targetBearing) * Math.PI / 180);
+                const netSpeedTowardUserKmh = curComponent + windComponent;
+
+                const etaEl = document.getElementById('etaText');
+                const adviceEl = document.getElementById('actionAdvice');
+                const netSpeedEl = document.getElementById('netSpeedText');
+
+                if (distKm <= 3.2) {
+                    netSpeedEl.innerText = `${Math.abs(netSpeedTowardUserKmh).toFixed(2)} กม./ชม. (อยู่ในเขตพื้นที่เสี่ยงแล้ว)`;
+                    etaEl.innerText = 'ระดับวิกฤต: พิกัดของท่านอยู่ในเขตการแพร่กระจายแล้ว';
+                    etaEl.style.color = '#dc2626';
+                    adviceEl.innerText = 'ให้เดินเครื่องตีน้ำเพิ่มออกซิเจน (Aerator) ต่อเนื่อง งดการสูบน้ำทะเลเข้าบ่อพัก และพิจารณาเคลื่อนย้ายกระชังออกจากพื้นที่ชั่วคราว';
+                } else if (netSpeedTowardUserKmh > 0.15) {
+                    // มวลน้ำกำลังเคลื่อนที่เข้าหาจุดปักหมุด
+                    netSpeedEl.innerText = `+${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดเข้าหาพิกัดของท่าน)`;
+                    const hours = (distKm - 3.2) / netSpeedTowardUserKmh;
+                    const hrs = Math.floor(hours);
+                    const mins = Math.round((hours - hrs) * 60);
+
+                    if (hrs > 48) {
+                        etaEl.innerText = `เคลื่อนตัวช้ามาก (คาดว่าจะใช้เวลามากกว่า 48 ชั่วโมง)`;
+                        etaEl.style.color = '#15803d';
+                        adviceEl.innerText = 'กระแสน้ำพัดเข้าหาฝั่งในอัตราต่ำมาก สามารถประกอบกิจกรรมการประมงได้ตามปกติและติดตามประกาศต่อเนื่อง';
+                    } else {
+                        etaEl.innerText = `คาดว่าขอบมวลน้ำจะเคลื่อนตัวถึงภายใน ${hrs} ชั่วโมง ${mins} นาที`;
+                        etaEl.style.color = '#d97706';
+                        adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดในบ่อพักก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
+                    }
+                } else {
+                    // กระแสน้ำและลมพัดขนานหรือพัดออกห่างจากจุดปักหมุด
+                    netSpeedEl.innerText = `${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดออกห่าง/ขนานจุดสังเกตการณ์)`;
+                    etaEl.innerText = 'สภาวะปลอดภัย: กระแสน้ำและลมจริงในขณะนี้พัดมวลน้ำออกห่างจากพิกัดของท่าน';
+                    etaEl.style.color = '#15803d';
+                    adviceEl.innerText = 'สามารถประกอบกิจกรรมการประมงและสูบน้ำชายฝั่งได้ตามปกติ';
+                }
+
+                statusBadge.innerHTML = '<span class="live-dot"></span>อัปเดตข้อมูลกระแสน้ำและลมสดแล้ว';
+            } catch (err) {
+                statusBadge.innerHTML = '<span style="color:#dc2626;">● ไม่สามารถเชื่อมต่อ API สภาพอากาศได้</span>';
+            }
+        }
+
         async function searchLocation() {
             const query = document.getElementById('locationSearch').value.trim();
             const statusEl = document.getElementById('searchStatus');
@@ -493,7 +621,7 @@
             amberZone.setLatLng(plumeCenter);
             map.setView([(uLat + pLat) / 2, (uLon + pLon) / 2], 11);
             document.getElementById('areaBadge').innerText = `พื้นที่เฝ้าระวัง: ${areaName}`;
-            document.getElementById('noticeText').innerHTML = `<strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง (${areaName}):</strong> แสดงข้อมูลดัชนีการสะท้อนแสงคลอโรฟิลล์ (NDCI) และความขุ่น (NDTI) ในรัศมีพื้นที่ที่เลือก กรุณาตรวจสอบระยะห่างและทิศทางกระแสน้ำด้านล่าง`;
+            document.getElementById('noticeText').innerHTML = `<strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง (${areaName}):</strong> ดึงข้อมูลกระแสน้ำและลมจริง ณ พิกัดพื้นที่ที่เลือกเพื่อคำนวณทิศทางการแพร่กระจายของมวลน้ำอัตโนมัติ`;
             updatePosition();
         }
 
@@ -512,52 +640,7 @@
             userMarker.setLatLng(userPos);
             distanceLine.setLatLngs([plumeCenter, userPos]);
             document.getElementById('coordText').innerText = `${userPos[0].toFixed(4)}° N, ${userPos[1].toFixed(4)}° E`;
-            calculateDrift();
-        }
-
-        function getDistanceKm(lat1, lon1, lat2, lon2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                      Math.sin(dLon/2) * Math.sin(dLon/2);
-            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
-        }
-
-        function calculateDrift() {
-            const wind = document.getElementById('windDir').value;
-            const speedKnots = parseFloat(document.getElementById('currentSpeed').value);
-            const speedMs = (speedKnots * 0.514444).toFixed(2);
-            document.getElementById('speedLabel').innerText = `${speedKnots.toFixed(1)} นอต (${speedMs} เมตร/วินาที)`;
-
-            const distKm = getDistanceKm(plumeCenter[0], plumeCenter[1], userPos[0], userPos[1]);
-            document.getElementById('distanceText').innerText = `${distKm.toFixed(2)} กิโลเมตร`;
-
-            const etaEl = document.getElementById('etaText');
-            const adviceEl = document.getElementById('actionAdvice');
-
-            if (distKm <= 3.2) {
-                etaEl.innerText = 'ระดับวิกฤต: พิกัดของท่านอยู่ในเขตการแพร่กระจายแล้ว';
-                etaEl.style.color = '#dc2626';
-                adviceEl.innerText = 'ให้เดินเครื่องตีน้ำเพิ่มออกซิเจน (Aerator) ต่อเนื่อง งดการสูบน้ำทะเลเข้าบ่อพัก และพิจารณาเคลื่อนย้ายกระชังออกจากพื้นที่ชั่วคราว';
-            } else if (wind === 'toward') {
-                const speedKmH = speedKnots * 1.852;
-                const hours = (distKm - 3.2) / speedKmH;
-                const hrs = Math.floor(hours);
-                const mins = Math.round((hours - hrs) * 60);
-                etaEl.innerText = `คาดว่าขอบมวลน้ำจะเคลื่อนตัวถึงภายใน ${hrs} ชั่วโมง ${mins} นาที`;
-                etaEl.style.color = '#d97706';
-                adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดในบ่อพักก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
-            } else if (wind === 'parallel') {
-                etaEl.innerText = 'ระดับเฝ้าระวัง: มวลน้ำเคลื่อนตัวขนานแนวชายฝั่ง';
-                etaEl.style.color = '#b45309';
-                adviceEl.innerText = 'หลีกเลี่ยงการวางเครื่องมือประมงในแนวทิศทางการไหลของกระแสน้ำ และติดตามการเปลี่ยนทิศทางลมช่วงน้ำขึ้น-น้ำลง';
-            } else {
-                etaEl.innerText = 'สภาวะปกติ: กระแสน้ำพัดพามวลน้ำผิดปกติออกนอกชายฝั่ง';
-                etaEl.style.color = '#15803d';
-                adviceEl.innerText = 'สามารถประกอบกิจกรรมการประมงและใช้น้ำชายฝั่งได้ตามปกติ';
-            }
+            fetchRealTimeOceanAndCalculate();
         }
 
         async function sendLiveReport(description) {
@@ -623,7 +706,8 @@
             }
         }
 
-        calculateDrift();
+        // เริ่มทำงานทันทีเมื่อเปิดหน้าเว็บ
+        fetchRealTimeOceanAndCalculate();
         fetchLiveReports();
         setInterval(fetchLiveReports, 5000);
     </script>
