@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบเฝ้าระวังและพยากรณ์การแพร่กระจายคราบมลพิษทางทะเล (SeaGuard GIS)</title>
-    <!-- Leaflet CSS & JS (ฟรี 100% ไม่ต้องใช้ API Key) -->
+    <!-- Leaflet CSS & JS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- Google Fonts: Sarabun (เทียบเท่า TH Sarabun New บนเว็บ) -->
+    <!-- Google Fonts: Sarabun -->
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -145,7 +145,6 @@
             color: var(--primary-navy);
         }
 
-        /* กล่องค้นหาพื้นที่ */
         .search-panel {
             background-color: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -182,9 +181,7 @@
             cursor: pointer;
         }
 
-        .btn-search:hover {
-            background-color: #1e3a8a;
-        }
+        .btn-search:hover { background-color: #1e3a8a; }
 
         .preset-row {
             margin-top: 10px;
@@ -206,10 +203,7 @@
             cursor: pointer;
         }
 
-        .preset-btn:hover {
-            background-color: #e0f2fe;
-            border-color: #0284c7;
-        }
+        .preset-btn:hover { background-color: #e0f2fe; border-color: #0284c7; }
 
         .notice-box {
             background-color: #fffbeb;
@@ -237,38 +231,14 @@
             flex-wrap: wrap;
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #334155; }
 
-        .dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            display: inline-block;
-            border: 1px solid #334155;
-        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        @media (max-width: 768px) {
-            .grid-2 { grid-template-columns: 1fr; }
-        }
-
-        label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: #0f172a;
-        }
-
-        select, input[type="range"] {
+        label { display: block; font-weight: 700; margin-bottom: 6px; color: #0f172a; }
+        select, input[type="range"], input[type="text"].reporter-input {
             width: 100%;
             font-family: inherit;
             font-size: 19px;
@@ -276,87 +246,35 @@
             border: 1px solid #94a3b8;
             border-radius: 4px;
             background-color: #ffffff;
+            box-sizing: border-box;
         }
 
-        .result-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-            font-size: 19px;
-        }
+        .result-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 19px; }
+        .result-table th, .result-table td { border: 1px solid var(--border-gray); padding: 10px 14px; text-align: left; }
+        .result-table th { background-color: #f1f5f9; color: var(--primary-navy); width: 35%; font-weight: 700; }
 
-        .result-table th, .result-table td {
-            border: 1px solid var(--border-gray);
-            padding: 10px 14px;
-            text-align: left;
-        }
-
-        .result-table th {
-            background-color: #f1f5f9;
-            color: var(--primary-navy);
-            width: 35%;
-            font-weight: 700;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-        }
-
-        .btn {
-            font-family: inherit;
-            font-size: 19px;
-            font-weight: 700;
-            padding: 8px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: background-color 0.15s;
-        }
-
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .btn { font-family: inherit; font-size: 19px; font-weight: 700; padding: 8px 16px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; transition: background-color 0.15s; }
         .btn-red { background-color: #fee2e2; color: #991b1b; border-color: #f87171; }
         .btn-red:hover { background-color: #fecaca; }
-
         .btn-amber { background-color: #fef3c7; color: #92400e; border-color: #fbbf24; }
         .btn-amber:hover { background-color: #fde68a; }
-
         .btn-blue { background-color: #e0f2fe; color: #075985; border-color: #38bdf8; }
         .btn-blue:hover { background-color: #bae6fd; }
 
-        .log-list {
-            margin-top: 14px;
-            border-top: 1px solid var(--border-gray);
-            padding-top: 10px;
-        }
-
-        .log-item {
-            padding: 8px 12px;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 4px;
-            margin-bottom: 8px;
-            font-size: 18px;
-        }
-
-        .footer-ref {
-            text-align: center;
-            font-size: 17px;
-            color: #475569;
-            margin-top: 24px;
-            padding-bottom: 24px;
-        }
+        .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 320px; overflow-y: auto; }
+        .log-item { padding: 8px 12px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; margin-bottom: 8px; font-size: 18px; }
+        .live-dot { display: inline-block; width: 10px; height: 10px; background-color: #16a34a; border-radius: 50%; margin-right: 6px; }
+        .footer-ref { text-align: center; font-size: 17px; color: #475569; margin-top: 24px; padding-bottom: 24px; }
     </style>
 </head>
 <body>
 
-    <!-- ส่วนหัวระบบ -->
     <header class="academic-header">
         <div class="header-inner">
             <div>
                 <h1 class="header-title">ระบบสารสนเทศเพื่อการเฝ้าระวังและพยากรณ์คราบมลพิษทางทะเล (SeaGuard GIS)</h1>
-                <p class="header-subtitle">การประยุกต์ใช้ข้อมูลดัชนีคลอโรฟิลล์ (NDCI) และความขุ่น (NDTI) จากดาวเทียม Sentinel-2 ร่วมกับแบบจำลองการเคลื่อนที่ตามกระแสน้ำ</p>
+                <p class="header-subtitle">การประยุกต์ใช้ข้อมูลดัชนีคลอโรฟิลล์ (NDCI) และความขุ่น (NDTI) จากดาวเทียม Sentinel-2 ร่วมกับเครือข่ายข้อมูลภาคสนาม</p>
             </div>
             <div class="status-badge" id="areaBadge">
                 พื้นที่เฝ้าระวัง: อ่าวไทยตอนบน (ชลบุรี)
@@ -366,7 +284,6 @@
 
     <main class="container">
 
-        <!-- คู่มือการใช้งานสำหรับชาวบ้านและชาวประมง -->
         <section class="guide-box">
             <h2 class="guide-title">คู่มือการใช้งานฉบับย่อ สำหรับชาวประมงและผู้เลี้ยงสัตว์น้ำชายฝั่ง (ทำตามได้ใน 3 ขั้นตอน)</h2>
             <div class="guide-steps">
@@ -379,29 +296,27 @@
                     <p style="margin:0;">เลื่อนลงมาดูตารางด้านล่าง เลือกทิศทางลมและความแรงของกระแสน้ำ ระบบจะคำนวณให้ทราบทันทีว่า<strong>คราบน้ำเสียจะลอยมาถึงกระชังของท่านในอีกกี่ชั่วโมง</strong> พร้อมวิธีรับมือ</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 3 : ช่วยกันกดแจ้งเหตุ</span>
-                    <p style="margin:0;">หากท่านออกเรือไปแล้วเจอ<strong>น้ำแดง น้ำดำ มีกลิ่นเหม็น หรือคราบน้ำมัน</strong> ให้กดปุ่มแจ้งเหตุในข้อ 3 เพื่อปักหมุดเตือนเรือประมงลำอื่นในพื้นที่ให้ระวังตัวทันที</p>
+                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุขึ้นส่วนกลางทันที</span>
+                    <p style="margin:0;">หากพบ<strong>น้ำแดง น้ำดำ มีกลิ่นเหม็น หรือคราบน้ำมัน</strong> ให้กรอกชื่อ/เรือของท่านและกดปุ่มแจ้งเหตุในข้อ 3 ข้อมูลจะขึ้นบนแผนที่ให้ชาวประมงคนอื่นเห็นทันทีแบบ Real-time</p>
                 </div>
             </div>
         </section>
 
-        <!-- กล่องแจ้งเตือนทางวิชาการ -->
         <div class="notice-box" id="noticeText">
             <strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง:</strong> ตรวจพบความผิดปกติของค่าดัชนีการสะท้อนแสงคลอโรฟิลล์ (NDCI &gt; 0.25) บริเวณอ่าวไทยตอนบน (ปากแม่น้ำบางปะกง - อ่างศิลา) ซึ่งบ่งชี้ความเสี่ยงการเกิดปรากฏการณ์น้ำเปลี่ยนสี (Algal Bloom) หรือมวลน้ำเสียจากแผ่นดิน
         </div>
 
-        <!-- ส่วนที่ 1: แผนที่ GIS + ระบบค้นหาพื้นที่ -->
+        <!-- ส่วนที่ 1: แผนที่ GIS -->
         <section class="card">
             <div class="card-header">
                 <h2 class="card-title">1. แผนที่แสดงขอบเขตการแพร่กระจายมวลน้ำผิดปกติ (Spatial Anomaly Map)</h2>
                 <div class="legend">
                     <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> พื้นที่วิกฤต (NDCI สูง)</span>
                     <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> พื้นที่เฝ้าระวัง</span>
-                    <span class="legend-item"><span class="dot" style="background:#0284c7;"></span> พิกัดจุดสังเกตการณ์</span>
+                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุจากชาวประมง (สด)</span>
                 </div>
             </div>
 
-            <!-- ช่องพิมพ์ค้นหาพื้นที่เอง -->
             <div class="search-panel">
                 <label for="locationSearch">ค้นหาพื้นที่ชายฝั่ง / จังหวัด / ปากแม่น้ำ / ชายหาด ของท่าน:</label>
                 <div class="search-row">
@@ -470,23 +385,29 @@
             </table>
         </section>
 
-        <!-- ส่วนที่ 3: การบันทึกข้อมูลภาคสนาม -->
+        <!-- ส่วนที่ 3: การบันทึกข้อมูลภาคสนามแบบ Real-time -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">3. ระบบบันทึกข้อมูลตรวจสอบภาคสนามจากเครือข่ายชาวประมง (Ground-Truth Verification)</h2>
+                <h2 class="card-title">3. ระบบบันทึกข้อมูลตรวจสอบภาคสนามแบบ Real-time (Live Crowdsourcing)</h2>
+                <span style="font-size: 17px; color: #15803d; font-weight: 700;" id="syncStatus">
+                    <span class="live-dot"></span>เชื่อมต่อฐานข้อมูลส่วนกลางแล้ว
+                </span>
             </div>
-            <p style="margin-top:0;">เพื่อสอบเทียบความถูกต้องร่วมกับข้อมูลภาพถ่ายดาวเทียม หากพบความผิดปกติของสีน้ำ กลิ่น หรือสัตว์น้ำลอยหัว ณ พิกัดที่เลือก กรุณาบันทึกข้อมูลด้านล่าง:</p>
+            <p style="margin-top:0;">ข้อมูลที่ท่านกดรายงานจะถูกบันทึกลงฐานข้อมูลส่วนกลางและแสดงบนแผนที่ของเครือข่ายชาวประมงทุกคนทันที:</p>
+
+            <div style="margin-bottom: 12px; max-width: 450px;">
+                <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง (ไม่บังคับ):</label>
+                <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น ลุงสมชาย (เรือโชคสมุทร) หรือ ผู้เลี้ยงหอยอ่างศิลา">
+            </div>
 
             <div class="btn-group">
-                <button class="btn btn-red" onclick="addReport('พบปรากฏการณ์น้ำเปลี่ยนสี (สีแดง/น้ำตาลเข้ม) และแพลงก์ตอนหนาแน่น')">บันทึกเหตุ: พบน้ำเปลี่ยนสี / ขี้ปลาวาฬ</button>
-                <button class="btn btn-amber" onclick="addReport('พบมวลน้ำสีดำคล้ำ มีกลิ่นเหม็น และค่าออกซิเจนละลายน้ำต่ำ')">บันทึกเหตุ: พบมวลน้ำเสีย / กลิ่นผิดปกติ</button>
-                <button class="btn btn-blue" onclick="addReport('พบคราบน้ำมันหรือสารเคมีลอยตัวบริเวณผิวน้ำ')">บันทึกเหตุ: พบคราบน้ำมัน / สารเคมี</button>
+                <button class="btn btn-red" onclick="sendLiveReport('พบปรากฏการณ์น้ำเปลี่ยนสี (สีแดง/น้ำตาลเข้ม) และแพลงก์ตอนหนาแน่น')">บันทึกเหตุ: พบน้ำเปลี่ยนสี / ขี้ปลาวาฬ</button>
+                <button class="btn btn-amber" onclick="sendLiveReport('พบมวลน้ำสีดำคล้ำ มีกลิ่นเหม็น และค่าออกซิเจนละลายน้ำต่ำ')">บันทึกเหตุ: พบมวลน้ำเสีย / กลิ่นผิดปกติ</button>
+                <button class="btn btn-blue" onclick="sendLiveReport('พบคราบน้ำมันหรือสารเคมีลอยตัวบริเวณผิวน้ำ')">บันทึกเหตุ: พบคราบน้ำมัน / สารเคมี</button>
             </div>
 
             <div class="log-list" id="reportLog">
-                <div class="log-item">
-                    <strong>[บันทึกเมื่อ 10:15 น.] พิกัด 13.342° N, 100.921° E (ชายฝั่งอ่างศิลา):</strong> กลุ่มประมงพื้นบ้านรายงานพบน้ำทะเลเปลี่ยนเป็นสีเขียวเข้มและมีกลิ่นคาวจัด สอดคล้องกับค่าดัชนี NDCI จากดาวเทียม
-                </div>
+                <div class="log-item">กำลังโหลดข้อมูลแจ้งเหตุล่าสุดจากเครือข่าย...</div>
             </div>
         </section>
 
@@ -497,12 +418,12 @@
     </main>
 
     <script>
+        const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
+
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
         });
-
         const labelLayer = L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}');
-
         const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
         });
@@ -522,33 +443,23 @@
         let plumeCenter = [13.46, 100.95];
         let userPos = [13.38, 100.89];
 
-        // วงกลมโซนเสี่ยง (เก็บเป็นตัวแปรเพื่อย้ายตามพื้นที่ที่ค้นหาได้)
         const redZone = L.circle(plumeCenter, {
-            color: '#dc2626',
-            weight: 2,
-            fillColor: '#dc2626',
-            fillOpacity: 0.40,
-            radius: 3200
+            color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.40, radius: 3200
         }).addTo(map).bindPopup("<b>พื้นที่วิกฤต (NDCI > 0.35)</b><br>ตรวจพบมวลน้ำเสียและคลอโรฟิลล์หนาแน่นสูง");
 
         const amberZone = L.circle(plumeCenter, {
-            color: '#f59e0b',
-            weight: 2,
-            fillColor: '#f59e0b',
-            fillOpacity: 0.22,
-            radius: 6500
+            color: '#f59e0b', weight: 2, fillColor: '#f59e0b', fillOpacity: 0.22, radius: 6500
         }).addTo(map).bindPopup("<b>พื้นที่เฝ้าระวัง (NDCI 0.15 - 0.35)</b><br>แนวการแพร่กระจายของมวลน้ำชายฝั่ง");
 
         const userMarker = L.marker(userPos, { draggable: true }).addTo(map)
             .bindPopup("<b>พิกัดจุดสังเกตการณ์ของคุณ</b><br>คลิกบนแผนที่หรือลากหมุดเพื่อเปลี่ยนตำแหน่ง").openPopup();
 
         let distanceLine = L.polyline([plumeCenter, userPos], {
-            color: '#38bdf8',
-            weight: 3,
-            dashArray: '6, 6'
+            color: '#38bdf8', weight: 3, dashArray: '6, 6'
         }).addTo(map);
 
-        // ฟังก์ชันค้นหาสถานที่จากชื่อที่พิมพ์ (ใช้ OpenStreetMap Nominatim ฟรี)
+        const communityLayer = L.layerGroup().addTo(map);
+
         async function searchLocation() {
             const query = document.getElementById('locationSearch').value.trim();
             const statusEl = document.getElementById('searchStatus');
@@ -556,19 +467,15 @@
                 statusEl.innerText = 'กรุณาพิมพ์ชื่อจังหวัด ชายหาด หรือปากแม่น้ำก่อนกดค้นหาครับ';
                 return;
             }
-
             statusEl.innerText = `กำลังค้นหาพิกัด "${query}"...`;
             try {
                 const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query + ' ประเทศไทย')}&limit=1`;
                 const res = await fetch(url);
                 const data = await res.json();
-
                 if (data && data.length > 0) {
                     const lat = parseFloat(data[0].lat);
                     const lon = parseFloat(data[0].lon);
                     const displayName = data[0].display_name.split(',')[0];
-
-                    // ตั้งจุดสังเกตการณ์ไว้ที่สถานที่ค้นหา และจำลองจุดตรวจพบความผิดปกติห่างออกไป ~5.5 กม.
                     jumpToArea(lat, lon, lat + 0.04, lon + 0.04, displayName);
                     statusEl.innerText = `พบพื้นที่: ${data[0].display_name}`;
                 } else {
@@ -579,18 +486,14 @@
             }
         }
 
-        // ฟังก์ชันย้ายแผนที่และโซนเฝ้าระวังไปยังพื้นที่ใหม่
         function jumpToArea(uLat, uLon, pLat, pLon, areaName) {
             userPos = [uLat, uLon];
             plumeCenter = [pLat, pLon];
-
             redZone.setLatLng(plumeCenter);
             amberZone.setLatLng(plumeCenter);
             map.setView([(uLat + pLat) / 2, (uLon + pLon) / 2], 11);
-
             document.getElementById('areaBadge').innerText = `พื้นที่เฝ้าระวัง: ${areaName}`;
             document.getElementById('noticeText').innerHTML = `<strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง (${areaName}):</strong> แสดงข้อมูลดัชนีการสะท้อนแสงคลอโรฟิลล์ (NDCI) และความขุ่น (NDTI) ในรัศมีพื้นที่ที่เลือก กรุณาตรวจสอบระยะห่างและทิศทางกระแสน้ำด้านล่าง`;
-
             updatePosition();
         }
 
@@ -657,26 +560,72 @@
             }
         }
 
-        function addReport(description) {
+        async function sendLiveReport(description) {
             const now = new Date();
-            const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-            
-            L.circleMarker(userPos, {
-                radius: 7,
+            const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' +
+                            now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ' น.';
+            const reporter = document.getElementById('reporterName').value.trim() || 'เครือข่ายประมงพื้นบ้าน';
+
+            const reportData = {
+                lat: userPos[0],
+                lon: userPos[1],
+                reporter: reporter,
+                description: description,
+                time: timeStr,
+                timestamp: Date.now()
+            };
+
+            try {
+                await fetch(`${FIREBASE_URL}/reports.json`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(reportData)
+                });
+                fetchLiveReports();
+            } catch (err) {
+                alert("ไม่สามารถส่งข้อมูลไปยังฐานข้อมูลส่วนกลางได้ กรุณาตรวจสอบอินเทอร์เน็ตครับ");
+            }
+        }
+
+        function renderSingleReport(item) {
+            L.circleMarker([item.lat, item.lon], {
+                radius: 8,
                 fillColor: '#1d4ed8',
                 color: '#ffffff',
                 weight: 2,
                 fillOpacity: 1
-            }).addTo(map).bindPopup(`<b>ข้อมูลภาคสนาม (${timeStr} น.)</b><br>${description}`).openPopup();
+            }).addTo(communityLayer).bindPopup(`<b>ข้อมูลภาคสนาม (${item.time})</b><br>ผู้รายงาน: ${item.reporter}<br>${item.description}`);
 
             const log = document.getElementById('reportLog');
             const entry = document.createElement('div');
             entry.className = 'log-item';
-            entry.innerHTML = `<strong>[บันทึกเมื่อ ${timeStr} น.] พิกัด ${userPos[0].toFixed(3)}° N, ${userPos[1].toFixed(3)}° E:</strong> ${description}`;
-            log.prepend(entry);
+            entry.innerHTML = `<strong>[${item.time}] ${item.reporter} (พิกัด ${Number(item.lat).toFixed(3)}° N, ${Number(item.lon).toFixed(3)}° E):</strong> ${item.description}`;
+            log.appendChild(entry);
+        }
+
+        async function fetchLiveReports() {
+            const log = document.getElementById('reportLog');
+            try {
+                const res = await fetch(`${FIREBASE_URL}/reports.json`);
+                const data = await res.json();
+
+                communityLayer.clearLayers();
+                log.innerHTML = '';
+
+                if (data) {
+                    const reports = Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                    reports.forEach(item => renderSingleReport(item));
+                } else {
+                    log.innerHTML = '<div class="log-item">ยังไม่มีรายงานเหตุการณ์ในระบบ เป็นคนแรกที่ปักหมุดแจ้งเตือนในพื้นที่ของคุณได้เลยครับ</div>';
+                }
+            } catch (err) {
+                console.error("Error fetching live reports:", err);
+            }
         }
 
         calculateDrift();
+        fetchLiveReports();
+        setInterval(fetchLiveReports, 5000);
     </script>
 </body>
 </html>
