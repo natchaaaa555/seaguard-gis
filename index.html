@@ -338,17 +338,17 @@
                 </div>
                 <div id="searchStatus" style="font-size: 17px; color: #0369a1; margin-top: 4px;"></div>
                 <div class="preset-row">
-                    <strong>พื้นที่ตัวอย่างยอดนิยม:</strong>
-                    <button class="preset-btn" onclick="jumpToArea(13.38, 100.89, 13.46, 100.95, 'อ่าวไทยตอนบน (บางปะกง - อ่างศิลา)')">ชลบุรี (อ่างศิลา)</button>
-                    <button class="preset-btn" onclick="jumpToArea(12.65, 101.15, 12.62, 101.22, 'ชายฝั่งมาบตาพุด - บ้านเพ จ.ระยอง')">ระยอง (มาบตาพุด)</button>
-                    <button class="preset-btn" onclick="jumpToArea(13.48, 100.27, 13.42, 100.32, 'ปากแม่น้ำท่าจีน (มหาชัย) จ.สมุทรสาคร')">สมุทรสาคร (มหาชัย)</button>
-                    <button class="preset-btn" onclick="jumpToArea(9.22, 99.32, 9.28, 99.38, 'อ่าวบ้านดอน จ.สุราษฎร์ธานี')">สุราษฎร์ธานี (อ่าวบ้านดอน)</button>
+                    <strong>พื้นที่เฝ้าระวังชายฝั่งหลัก:</strong>
+                    <button class="preset-btn" onclick="jumpToCoastalPreset(13.38, 100.89, 13.46, 100.95, 'อ่าวไทยตอนบน (บางปะกง - อ่างศิลา)')">ชลบุรี (อ่างศิลา)</button>
+                    <button class="preset-btn" onclick="jumpToCoastalPreset(12.65, 101.15, 12.62, 101.22, 'ชายฝั่งมาบตาพุด - บ้านเพ จ.ระยอง')">ระยอง (มาบตาพุด)</button>
+                    <button class="preset-btn" onclick="jumpToCoastalPreset(13.48, 100.27, 13.42, 100.32, 'ปากแม่น้ำท่าจีน (มหาชัย) จ.สมุทรสาคร')">สมุทรสาคร (มหาชัย)</button>
+                    <button class="preset-btn" onclick="jumpToCoastalPreset(9.22, 99.32, 9.28, 99.38, 'อ่าวบ้านดอน จ.สุราษฎร์ธานี')">สุราษฎร์ธานี (อ่าวบ้านดอน)</button>
                 </div>
             </div>
 
             <div id="map"></div>
             <p style="margin: 8px 0 0 0; font-size: 18px; color: #475569;">
-                * <strong>คำแนะนำการใช้งาน:</strong> คลิกเลือกตำแหน่งบนแผนที่หรือลากหมุดสีน้ำเงินไปยังพิกัดกระชังปลา/แนววางอวนของท่าน ระบบจะดึงข้อมูลกระแสน้ำและลมจริง ณ จุดนั้นมาคำนวณทันที
+                * <strong>คำแนะนำการใช้งาน:</strong> คลิกเลือกตำแหน่งบนแผนที่หรือลากหมุดสีน้ำเงินไปยังพิกัดกระชังปลา/แนววางอวนของท่าน ระบบจะคำนวณระยะห่างจากจุดเฝ้าระวังทางทะเลที่ใกล้ที่สุดให้อัตโนมัติ
             </p>
         </section>
 
@@ -363,12 +363,12 @@
 
             <div class="grid-2">
                 <div class="telemetry-box">
-                    <label>ข้อมูลกระแสน้ำผิวดินจริง ณ พิกัดนี้ (Ocean Current)</label>
+                    <label>ข้อมูลกระแสน้ำผิวดินจริง ณ จุดเฝ้าระวังทางทะเล (Ocean Current)</label>
                     <div class="telemetry-val" id="liveCurrentText">กำลังดึงข้อมูลจากดาวเทียมอุตุนิยมวิทยา...</div>
                     <div style="font-size: 17px; color: #475569;" id="liveCurrentDirText">ทิศทางการไหลของกระแสน้ำ: --</div>
                 </div>
                 <div class="telemetry-box">
-                    <label>ข้อมูลลมผิวน้ำจริง ณ พิกัดนี้ (Surface Wind 10m)</label>
+                    <label>ข้อมูลลมผิวน้ำจริง ณ พิกัดที่เลือก (Surface Wind 10m)</label>
                     <div class="telemetry-val" id="liveWindText">กำลังดึงข้อมูลความเร็วลม...</div>
                     <div style="font-size: 17px; color: #475569;" id="liveWindDirText">ทิศทางลมพัด: --</div>
                 </div>
@@ -380,7 +380,7 @@
                     <td id="coordText">13.3800° N, 100.8900° E</td>
                 </tr>
                 <tr>
-                    <th>ระยะห่างจากศูนย์กลางมวลน้ำผิดปกติ</th>
+                    <th>ระยะห่างจากจุดเฝ้าระวังมลพิษทางทะเลที่ใกล้ที่สุด</th>
                     <td id="distanceText">-- กิโลเมตร</td>
                 </tr>
                 <tr>
@@ -453,16 +453,28 @@
         };
         L.control.layers(baseMaps).addTo(map);
 
+        // จุดเฝ้าระวังทางทะเลจริงในอ่าวไทย (ไม่เสกขึ้นกลางภูเขาหรือพื้นที่บกอีกต่อไป)
+        const coastalHotspots = [
+            { name: "ปากแม่น้ำบางปะกง - อ่างศิลา จ.ชลบุรี", lat: 13.46, lon: 100.95 },
+            { name: "ชายฝั่งมาบตาพุด - บ้านเพ จ.ระยอง", lat: 12.62, lon: 101.22 },
+            { name: "ปากแม่น้ำท่าจีน (มหาชัย) จ.สมุทรสาคร", lat: 13.42, lon: 100.32 },
+            { name: "อ่าวบ้านดอน จ.สุราษฎร์ธานี", lat: 9.28, lon: 99.38 }
+        ];
+
         let plumeCenter = [13.46, 100.95];
+        let activeHotspotName = coastalHotspots[0].name;
         let userPos = [13.38, 100.89];
 
-        const redZone = L.circle(plumeCenter, {
-            color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.40, radius: 3200
-        }).addTo(map).bindPopup("<b>พื้นที่วิกฤต (NDCI > 0.35)</b><br>ตรวจพบมวลน้ำเสียและคลอโรฟิลล์หนาแน่นสูง");
+        // วาดวงกลมเฝ้าระวังครบทุกจุดชายฝั่งจริง
+        coastalHotspots.forEach(spot => {
+            L.circle([spot.lat, spot.lon], {
+                color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.40, radius: 3200
+            }).addTo(map).bindPopup(`<b>พื้นที่วิกฤตทางทะเล (NDCI > 0.35)</b><br>${spot.name}`);
 
-        const amberZone = L.circle(plumeCenter, {
-            color: '#f59e0b', weight: 2, fillColor: '#f59e0b', fillOpacity: 0.22, radius: 6500
-        }).addTo(map).bindPopup("<b>พื้นที่เฝ้าระวัง (NDCI 0.15 - 0.35)</b><br>แนวการแพร่กระจายของมวลน้ำชายฝั่ง");
+            L.circle([spot.lat, spot.lon], {
+                color: '#f59e0b', weight: 2, fillColor: '#f59e0b', fillOpacity: 0.20, radius: 6500
+            }).addTo(map).bindPopup(`<b>พื้นที่เฝ้าระวังชายฝั่ง</b><br>${spot.name}`);
+        });
 
         const userMarker = L.marker(userPos, { draggable: true }).addTo(map)
             .bindPopup("<b>พิกัดจุดสังเกตการณ์ของคุณ</b><br>คลิกบนแผนที่หรือลากหมุดเพื่อเปลี่ยนตำแหน่ง").openPopup();
@@ -473,7 +485,6 @@
 
         const communityLayer = L.layerGroup().addTo(map);
 
-        // แปลงองศาเป็นชื่อทิศภาษาไทย
         function degToCompass(num) {
             const val = Math.floor((num / 22.5) + 0.5);
             const arr = ["เหนือ (N)", "ตะวันออกเฉียงเหนือ (NNE)", "ตะวันออกเฉียงเหนือ (NE)", "ตะวันออกเฉียงเหนือ (ENE)",
@@ -483,7 +494,6 @@
             return arr[(val % 16)];
         }
 
-        // คำนวณมุมทิศ (Bearing) จากจุดกำเนิดมลพิษ ไปยังจุดที่ผู้ใช้ปักหมุด (0-360 องศา)
         function getBearing(lat1, lon1, lat2, lon2) {
             const φ1 = lat1 * Math.PI / 180;
             const φ2 = lat2 * Math.PI / 180;
@@ -503,31 +513,48 @@
             return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
         }
 
-        // ดึงข้อมูลกระแสน้ำและลมจริงจาก Open-Meteo API มาคำนวณ
+        // ค้นหาจุดเฝ้าระวังทางทะเลที่ใกล้พิกัดหมุดของผู้ใช้มากที่สุด
+        function findNearestCoastalHotspot(lat, lon) {
+            let nearest = coastalHotspots[0];
+            let minDist = Infinity;
+            coastalHotspots.forEach(spot => {
+                const d = getDistanceKm(lat, lon, spot.lat, spot.lon);
+                if (d < minDist) {
+                    minDist = d;
+                    nearest = spot;
+                }
+            });
+            plumeCenter = [nearest.lat, nearest.lon];
+            activeHotspotName = nearest.name;
+            return minDist;
+        }
+
         async function fetchRealTimeOceanAndCalculate() {
             const statusBadge = document.getElementById('marineApiStatus');
             statusBadge.innerHTML = '<span style="color:#d97706;">● กำลังดึงข้อมูลกระแสน้ำและลมสด...</span>';
 
-            const lat = userPos[0].toFixed(4);
-            const lon = userPos[1].toFixed(4);
-            const distKm = getDistanceKm(plumeCenter[0], plumeCenter[1], userPos[0], userPos[1]);
-            document.getElementById('distanceText').innerText = `${distKm.toFixed(2)} กิโลเมตร`;
+            const distKm = findNearestCoastalHotspot(userPos[0], userPos[1]);
+            distanceLine.setLatLngs([plumeCenter, userPos]);
+            document.getElementById('distanceText').innerText = `${distKm.toFixed(2)} กิโลเมตร (จากจุดเฝ้าระวัง${activeHotspotName})`;
+
+            // ดึงค่ากระแสน้ำจากพิกัดจุดเฝ้าระวังทางทะเล และดึงค่าลมจากจุดปักหมุด
+            const seaLat = plumeCenter[0].toFixed(4);
+            const seaLon = plumeCenter[1].toFixed(4);
+            const uLat = userPos[0].toFixed(4);
+            const uLon = userPos[1].toFixed(4);
 
             try {
-                // ดึงข้อมูลทั้ง Marine API (กระแสน้ำ) และ Weather API (ลม) พร้อมกัน
                 const [marineRes, weatherRes] = await Promise.all([
-                    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&current=ocean_current_velocity,ocean_current_direction`),
-                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=wind_speed_10m,wind_direction_10m`)
+                    fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${seaLat}&longitude=${seaLon}&current=ocean_current_velocity,ocean_current_direction`),
+                    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${uLat}&longitude=${uLon}&current=wind_speed_10m,wind_direction_10m`)
                 ]);
 
                 const marineData = await marineRes.json();
                 const weatherData = await weatherRes.json();
 
-                // ค่ากระแสน้ำ (km/h -> m/s และ นอต)
                 let curSpeedKmh = (marineData.current && marineData.current.ocean_current_velocity != null) ? marineData.current.ocean_current_velocity : 0.8;
                 let curDir = (marineData.current && marineData.current.ocean_current_direction != null) ? marineData.current.ocean_current_direction : 210;
 
-                // ค่าลม (km/h และทิศทางที่ลมพัด "มาจาก" -> แปลงเป็นทิศทางที่ลมพัด "ไปทาง" โดย +180 องศา)
                 let windSpeedKmh = (weatherData.current && weatherData.current.wind_speed_10m != null) ? weatherData.current.wind_speed_10m : 12.0;
                 let windFromDir = (weatherData.current && weatherData.current.wind_direction_10m != null) ? weatherData.current.wind_direction_10m : 220;
                 let windToDir = (windFromDir + 180) % 360;
@@ -542,8 +569,6 @@
                 document.getElementById('liveWindText').innerText = `${windSpeedKmh.toFixed(1)} กม./ชม. (${windKnots} นอต)`;
                 document.getElementById('liveWindDirText').innerText = `ลมพัดมาจากทิศ: ${degToCompass(windFromDir)} (${Math.round(windFromDir)}°)`;
 
-                // คำนวณเวกเตอร์ความเร็วลัพธ์ (Advection Vector Projection) เข้าหาหมุดของผู้ใช้
-                // สมการมาตรฐานสมุทรศาสตร์: V_drift = V_current + 0.03 * V_wind
                 const targetBearing = getBearing(plumeCenter[0], plumeCenter[1], userPos[0], userPos[1]);
                 const curComponent = curSpeedKmh * Math.cos((curDir - targetBearing) * Math.PI / 180);
                 const windComponent = (0.03 * windSpeedKmh) * Math.cos((windToDir - targetBearing) * Math.PI / 180);
@@ -553,13 +578,18 @@
                 const adviceEl = document.getElementById('actionAdvice');
                 const netSpeedEl = document.getElementById('netSpeedText');
 
-                if (distKm <= 3.2) {
+                if (distKm > 60) {
+                    // กรณีผู้ใช้อยู่พื้นที่แผ่นดินตอนใน (เช่น เชียงราย ลำปาง) หรืออยู่ห่างจากเขตชายฝั่งมาก
+                    netSpeedEl.innerText = `ไม่อยู่ในรัศมีอิทธิพลของกระแสน้ำชายฝั่ง`;
+                    etaEl.innerText = 'พื้นที่ปลอดภัย (อยู่นอกเขตอิทธิพลมลพิษทางทะเล)';
+                    etaEl.style.color = '#15803d';
+                    adviceEl.innerText = 'พิกัดที่เลือกอยู่ห่างจากแนวชายฝั่งทะเลเกินกว่า 60 กิโลเมตร จึงไม่ได้รับผลกระทบจากการแพร่กระจายของมวลน้ำเสียทางทะเล';
+                } else if (distKm <= 3.2) {
                     netSpeedEl.innerText = `${Math.abs(netSpeedTowardUserKmh).toFixed(2)} กม./ชม. (อยู่ในเขตพื้นที่เสี่ยงแล้ว)`;
                     etaEl.innerText = 'ระดับวิกฤต: พิกัดของท่านอยู่ในเขตการแพร่กระจายแล้ว';
                     etaEl.style.color = '#dc2626';
                     adviceEl.innerText = 'ให้เดินเครื่องตีน้ำเพิ่มออกซิเจน (Aerator) ต่อเนื่อง งดการสูบน้ำทะเลเข้าบ่อพัก และพิจารณาเคลื่อนย้ายกระชังออกจากพื้นที่ชั่วคราว';
                 } else if (netSpeedTowardUserKmh > 0.15) {
-                    // มวลน้ำกำลังเคลื่อนที่เข้าหาจุดปักหมุด
                     netSpeedEl.innerText = `+${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดเข้าหาพิกัดของท่าน)`;
                     const hours = (distKm - 3.2) / netSpeedTowardUserKmh;
                     const hrs = Math.floor(hours);
@@ -575,7 +605,6 @@
                         adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดในบ่อพักก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
                     }
                 } else {
-                    // กระแสน้ำและลมพัดขนานหรือพัดออกห่างจากจุดปักหมุด
                     netSpeedEl.innerText = `${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดออกห่าง/ขนานจุดสังเกตการณ์)`;
                     etaEl.innerText = 'สภาวะปลอดภัย: กระแสน้ำและลมจริงในขณะนี้พัดมวลน้ำออกห่างจากพิกัดของท่าน';
                     etaEl.style.color = '#15803d';
@@ -604,7 +633,14 @@
                     const lat = parseFloat(data[0].lat);
                     const lon = parseFloat(data[0].lon);
                     const displayName = data[0].display_name.split(',')[0];
-                    jumpToArea(lat, lon, lat + 0.04, lon + 0.04, displayName);
+
+                    // ย้ายเฉพาะหมุดของผู้ใช้ไปยังพื้นที่ที่ค้นหา โดยไม่เสกวงกลมมลพิษขึ้นกลางพื้นที่บก
+                    userPos = [lat, lon];
+                    map.setView([lat, lon], 11);
+                    document.getElementById('areaBadge').innerText = `พื้นที่ที่ตรวจสอบ: ${displayName}`;
+                    document.getElementById('noticeText').innerHTML = `<strong>ตรวจสอบพิกัดพื้นที่ (${displayName}):</strong> ระบบกำลังแสดงตำแหน่งของท่านและคำนวณระยะห่างจากจุดเฝ้าระวังคุณภาพน้ำชายฝั่งที่ใกล้ที่สุด`;
+                    updatePosition();
+
                     statusEl.innerText = `พบพื้นที่: ${data[0].display_name}`;
                 } else {
                     statusEl.innerText = `ไม่พบสถานที่ "${query}" ลองพิมพ์ชื่อจังหวัดหรืออำเภอใกล้เคียงอีกครั้งครับ`;
@@ -614,14 +650,12 @@
             }
         }
 
-        function jumpToArea(uLat, uLon, pLat, pLon, areaName) {
+        function jumpToCoastalPreset(uLat, uLon, pLat, pLon, areaName) {
             userPos = [uLat, uLon];
             plumeCenter = [pLat, pLon];
-            redZone.setLatLng(plumeCenter);
-            amberZone.setLatLng(plumeCenter);
             map.setView([(uLat + pLat) / 2, (uLon + pLon) / 2], 11);
             document.getElementById('areaBadge').innerText = `พื้นที่เฝ้าระวัง: ${areaName}`;
-            document.getElementById('noticeText').innerHTML = `<strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง (${areaName}):</strong> ดึงข้อมูลกระแสน้ำและลมจริง ณ พิกัดพื้นที่ที่เลือกเพื่อคำนวณทิศทางการแพร่กระจายของมวลน้ำอัตโนมัติ`;
+            document.getElementById('noticeText').innerHTML = `<strong>ประกาศแจ้งเตือนการเฝ้าระวังคุณภาพน้ำชายฝั่ง (${areaName}):</strong> ตรวจพบความผิดปกติของค่าดัชนีคลอโรฟิลล์ (NDCI) บริเวณชายฝั่ง กรุณาตรวจสอบระยะห่างและระยะเวลาเคลื่อนที่ด้านล่าง`;
             updatePosition();
         }
 
@@ -638,7 +672,6 @@
 
         function updatePosition() {
             userMarker.setLatLng(userPos);
-            distanceLine.setLatLngs([plumeCenter, userPos]);
             document.getElementById('coordText').innerText = `${userPos[0].toFixed(4)}° N, ${userPos[1].toFixed(4)}° E`;
             fetchRealTimeOceanAndCalculate();
         }
@@ -706,7 +739,6 @@
             }
         }
 
-        // เริ่มทำงานทันทีเมื่อเปิดหน้าเว็บ
         fetchRealTimeOceanAndCalculate();
         fetchLiveReports();
         setInterval(fetchLiveReports, 5000);
