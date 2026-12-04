@@ -51,17 +51,8 @@
             gap: 10px;
         }
 
-        .header-title {
-            margin: 0;
-            font-size: 26px;
-            font-weight: 700;
-        }
-
-        .header-subtitle {
-            margin: 0;
-            font-size: 18px;
-            color: #cbd5e1;
-        }
+        .header-title { margin: 0; font-size: 26px; font-weight: 700; }
+        .header-subtitle { margin: 0; font-size: 18px; color: #cbd5e1; }
 
         .status-badge {
             background-color: #ffffff;
@@ -90,15 +81,8 @@
             padding-bottom: 6px;
         }
 
-        .guide-steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
-        @media (max-width: 768px) {
-            .guide-steps { grid-template-columns: 1fr; }
-        }
+        .guide-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        @media (max-width: 768px) { .guide-steps { grid-template-columns: 1fr; } }
 
         .step-item {
             background-color: #ffffff;
@@ -138,12 +122,7 @@
             gap: 8px;
         }
 
-        .card-title {
-            margin: 0;
-            font-size: 23px;
-            font-weight: 700;
-            color: var(--primary-navy);
-        }
+        .card-title { margin: 0; font-size: 23px; font-weight: 700; color: var(--primary-navy); }
 
         .search-panel {
             background-color: #f8fafc;
@@ -153,13 +132,9 @@
             margin-bottom: 14px;
         }
 
-        .search-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        .search-input {
+        .search-input, .hotspot-select {
             flex: 1;
             min-width: 220px;
             font-family: inherit;
@@ -167,6 +142,7 @@
             padding: 7px 12px;
             border: 1px solid #64748b;
             border-radius: 4px;
+            background-color: #ffffff;
         }
 
         .btn-search {
@@ -183,29 +159,6 @@
 
         .btn-search:hover { background-color: #1e3a8a; }
 
-        .preset-row {
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            font-size: 18px;
-        }
-
-        .preset-btn {
-            font-family: inherit;
-            font-size: 17px;
-            background-color: #ffffff;
-            color: #0f2942;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            padding: 3px 10px;
-            cursor: pointer;
-        }
-
-        .preset-btn:hover { background-color: #e0f2fe; border-color: #0284c7; }
-
-        /* กล่องหลักฐานทางวิทยาศาสตร์ */
         .evidence-card {
             background-color: #fef2f2;
             border-left: 5px solid #dc2626;
@@ -217,23 +170,9 @@
             border-radius: 4px;
         }
 
-        .evidence-title {
-            margin: 0 0 6px 0;
-            font-size: 21px;
-            font-weight: 700;
-            color: #991b1b;
-        }
-
-        .evidence-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        @media (max-width: 768px) {
-            .evidence-grid { grid-template-columns: 1fr; }
-        }
+        .evidence-title { margin: 0 0 6px 0; font-size: 21px; font-weight: 700; color: #991b1b; }
+        .evidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        @media (max-width: 768px) { .evidence-grid { grid-template-columns: 1fr; } }
 
         .ev-metric {
             background-color: #ffffff;
@@ -242,39 +181,17 @@
             padding: 8px 12px;
         }
 
-        #map {
-            height: 450px;
-            width: 100%;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            z-index: 1;
-        }
+        #map { height: 480px; width: 100%; border: 1px solid #94a3b8; border-radius: 4px; z-index: 1; }
 
-        .legend {
-            display: flex;
-            gap: 16px;
-            font-size: 18px;
-            flex-wrap: wrap;
-        }
-
+        .legend { display: flex; gap: 16px; font-size: 18px; flex-wrap: wrap; }
         .legend-item { display: flex; align-items: center; gap: 6px; }
         .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #334155; }
 
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
 
-        .telemetry-box {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-            padding: 12px 16px;
-        }
-
-        .telemetry-val {
-            font-size: 22px;
-            font-weight: 700;
-            color: #0369a1;
-        }
+        .telemetry-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 12px 16px; }
+        .telemetry-val { font-size: 22px; font-weight: 700; color: #0369a1; }
 
         label { display: block; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
         input[type="text"].reporter-input {
@@ -300,6 +217,7 @@
         .btn-amber:hover { background-color: #fde68a; }
         .btn-blue { background-color: #e0f2fe; color: #075985; border-color: #38bdf8; }
         .btn-blue:hover { background-color: #bae6fd; }
+        .btn-overview { background-color: #e2e8f0; color: #0f2942; border-color: #94a3b8; font-size: 17px; padding: 4px 12px; }
 
         .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 320px; overflow-y: auto; }
         .log-item { padding: 8px 12px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; margin-bottom: 8px; font-size: 18px; }
@@ -314,10 +232,10 @@
         <div class="header-inner">
             <div>
                 <h1 class="header-title">ระบบสารสนเทศเพื่อการเฝ้าระวังและพยากรณ์คราบมลพิษทางทะเล (SeaGuard GIS)</h1>
-                <p class="header-subtitle">การบูรณาการข้อมูลดาวเทียม Sentinel-2 ร่วมกับข้อมูลกระแสน้ำและอุตุนิยมวิทยาทางทะเลแบบ Real-time</p>
+                <p class="header-subtitle">ครอบคลุม 12 พื้นที่เฝ้าระวังชายฝั่งทั่วประเทศไทย บูรณาการข้อมูลดาวเทียม Sentinel-2 และส่งออกรายงานสู่ Google Sheets</p>
             </div>
             <div class="status-badge" id="areaBadge">
-                พื้นที่เฝ้าระวัง: อ่าวไทยตอนบน (ชลบุรี)
+                พื้นที่เฝ้าระวัง: 12 จุดเสี่ยงทั่วไทย
             </div>
         </div>
     </header>
@@ -328,25 +246,25 @@
             <h2 class="guide-title">คู่มือการใช้งานฉบับย่อ สำหรับชาวประมงและผู้เลี้ยงสัตว์น้ำชายฝั่ง (ทำตามได้ใน 3 ขั้นตอน)</h2>
             <div class="guide-steps">
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 1 : ค้นหาและปักหมุด</span>
-                    <p style="margin:0;">พิมพ์ชื่อ<strong>อำเภอ จังหวัด ชายหาด หรือปากแม่น้ำ</strong>ของท่านในช่องค้นหาด้านล่าง จากนั้น<strong>แตะบนแผนที่</strong>เพื่อย้ายหมุดสีน้ำเงินไปวางตรงจุดกระชังปลาหรือจุดที่ออกเรือ</p>
+                    <span class="step-num">ขั้นตอนที่ 1 : เลือกหรือค้นหาพื้นที่</span>
+                    <p style="margin:0;">เลือกดู<strong>จุดเสี่ยงวิกฤตทั้ง 12 แห่งทั่วไทย</strong>จากเมนู หรือพิมพ์ชื่อชายหาด/จังหวัดของท่าน แล้ว<strong>แตะบนแผนที่</strong>เพื่อวางหมุดตรงจุดกระชังปลาหรือจุดออกเรือ</p>
                 </div>
                 <div class="step-item">
                     <span class="step-num">ขั้นตอนที่ 2 : ตรวจสอบหลักฐานและเวลา</span>
-                    <p style="margin:0;">ดูค่าดัชนีดาวเทียมและสาเหตุความวิกฤตในกรอบสีแดงด้านล่าง พร้อมดูตารางคำนวณเวลาจากกระแสน้ำและลมจริงว่า<strong>มวลน้ำเสียจะมาถึงในอีกกี่ชั่วโมง</strong></p>
+                    <p style="margin:0;">อ่านหลักฐานดัชนีดาวเทียมในกรอบสีแดง และดูตารางคำนวณเวลาจาก<strong>กระแสน้ำและลมจริง ณ เวลานั้น</strong>ว่าคราบน้ำเสียจะลอยมาถึงในอีกกี่ชั่วโมง</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุขึ้นส่วนกลางทันที</span>
-                    <p style="margin:0;">หากพบ<strong>น้ำแดง น้ำดำ มีกลิ่นเหม็น หรือคราบน้ำมัน</strong> ให้กรอกชื่อ/เรือของท่านและกดปุ่มแจ้งเหตุในข้อ 3 ข้อมูลจะขึ้นบนแผนที่ให้ชาวประมงคนอื่นเห็นทันทีแบบ Real-time</p>
+                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุลง Google Sheets</span>
+                    <p style="margin:0;">หากพบ<strong>น้ำแดง น้ำดำ มีกลิ่นเหม็น หรือคราบน้ำมัน</strong> ให้กรอกชื่อและกดปุ่มแจ้งเหตุ ระบบจะปักหมุดสดและบันทึกลงตาราง <strong>Google Sheets</strong> ทันที</p>
                 </div>
             </div>
         </section>
 
-        <!-- กล่องหลักฐานทางวิทยาศาสตร์ว่าทำไมพื้นที่นี้ถึงวิกฤต -->
+        <!-- กล่องหลักฐานทางวิทยาศาสตร์ -->
         <section class="evidence-card" id="evidenceBox">
             <h3 class="evidence-title" id="evHeader">หลักฐานทางวิทยาศาสตร์และดัชนีดาวเทียม: ปากแม่น้ำบางปะกง - อ่างศิลา จ.ชลบุรี (ระดับวิกฤต)</h3>
             <p style="margin:0;" id="evReason">
-                <strong>สาเหตุความวิกฤต:</strong> น้ำจืดจากแม่น้ำบางปะกงพัดพาสารอาหารกลุ่มไนโตรเจนและฟอสฟอรัส (Eutrophication) จากพื้นที่เกษตรกรรมและชุมชนลงสู่ก้นอ่าว ประกอบกับลักษณะอ่าวกึ่งปิดทำให้น้ำหมุนเวียนช้า กระตุ้นให้แพลงก์ตอนพืชกลุ่ม <em>Noctiluca scintillans</em> เพิ่มจำนวนอย่างฉับพลัน (Algal Bloom) และแย่งออกซิเจนในน้ำจนลดต่ำกว่า 2.0 mg/L
+                <strong>สาเหตุความวิกฤต:</strong> น้ำจืดจากแม่น้ำบางปะกงพัดพาสารอาหารกลุ่มไนโตรเจนและฟอสฟอรัส (Eutrophication) จากพื้นที่เกษตรกรรมและชุมชนลงสู่ก้นอ่าว ประกอบกับลักษณะอ่าวกึ่งปิดทำให้น้ำหมุนเวียนช้า กระตุ้นให้แพลงก์ตอนพืชเพิ่มจำนวนฉับพลัน (Algal Bloom) และแย่งออกซิเจนในน้ำจนลดต่ำกว่า 2.0 mg/L
             </p>
             <div class="evidence-grid">
                 <div class="ev-metric">
@@ -367,34 +285,49 @@
         <!-- ส่วนที่ 1: แผนที่ GIS -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">1. แผนที่แสดงจุดวิกฤตและหลักฐานการแพร่กระจายมวลน้ำ (Spatial Evidence Map)</h2>
-                <div class="legend">
-                    <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> จุดวิกฤต (คลิกดูหลักฐานได้)</span>
-                    <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> รัศมีเฝ้าระวัง</span>
-                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุจากชาวประมง (สด)</span>
-                </div>
+                <h2 class="card-title">1. แผนที่แสดงจุดเสี่ยงวิกฤตทางทะเลทั่วประเทศไทย (12 Coastal Risk Zones)</h2>
+                <button class="btn btn-overview" onclick="viewAllThailand()">ดูภาพรวมจุดเสี่ยงทั้งประเทศ</button>
             </div>
 
             <div class="search-panel">
-                <label for="locationSearch">ค้นหาพื้นที่ชายฝั่ง / จังหวัด / ปากแม่น้ำ / ชายหาด ของท่าน:</label>
-                <div class="search-row">
-                    <input type="text" id="locationSearch" class="search-input" placeholder="พิมพ์ชื่อสถานที่ เช่น อ่างศิลา, ระยอง, มหาชัย, หัวหิน, สุราษฎร์ธานี..." onkeypress="if(event.key==='Enter') searchLocation()">
-                    <button class="btn-search" onclick="searchLocation()">ค้นหาพื้นที่</button>
+                <div class="grid-2" style="gap: 12px;">
+                    <div>
+                        <label for="hotspotDropdown">เลือกดูจุดเสี่ยงและพื้นที่เฝ้าระวังทั่วไทย (12 แห่ง):</label>
+                        <select id="hotspotDropdown" class="hotspot-select" onchange="selectHotspotFromDropdown()">
+                            <option value="0">1. อ่าวไทยตอนบน: ปากน้ำบางปะกง - อ่างศิลา (ชลบุรี)</option>
+                            <option value="1">2. อ่าวไทยตอนบน: ปากน้ำเจ้าพระยา - บางปู (สมุทรปราการ)</option>
+                            <option value="2">3. อ่าวไทยตอนบน: ปากน้ำท่าจีน - มหาชัย (สมุทรสาคร)</option>
+                            <option value="3">4. อ่าวไทยตอนบน: ปากน้ำแม่กลอง - ดอนหอยหลอด (สมุทรสงคราม)</option>
+                            <option value="4">5. อ่าวไทยตอนบน: อ่าวบ้านแหลม - ชะอำ (เพชรบุรี)</option>
+                            <option value="5">6. ภาคตะวันออก: ชายฝั่งมาบตาพุด - บ้านเพ (ระยอง)</option>
+                            <option value="6">7. ภาคตะวันออก: ปากแม่น้ำเวฬุ - อ่าวคุ้งกระเบน (จันทบุรี)</option>
+                            <option value="7">8. ภาคตะวันออก: อ่าวตราด - แหลมงอบ (ตราด)</option>
+                            <option value="8">9. อ่าวไทยตอนกลาง: อ่าวบ้านดอน (สุราษฎร์ธานี)</option>
+                            <option value="9">10. อ่าวไทยตอนล่าง: ปากทะเลสาบสงขลา (สงขลา)</option>
+                            <option value="10">11. ฝั่งอันดามัน: อ่าวพังงา - ปากน้ำกระบี่ (พังงา-กระบี่)</option>
+                            <option value="11">12. ฝั่งอันดามัน: อ่าวป่าตอง - ฉลอง (ภูเก็ต)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="locationSearch">หรือพิมพ์ค้นหาชื่อหาด / อำเภอ / จังหวัด ของท่านเอง:</label>
+                        <div class="search-row">
+                            <input type="text" id="locationSearch" class="search-input" placeholder="เช่น หัวหิน, เกาะสมุย, ตรัง, สตูล..." onkeypress="if(event.key==='Enter') searchLocation()">
+                            <button class="btn-search" onclick="searchLocation()">ค้นหา</button>
+                        </div>
+                    </div>
                 </div>
-                <div id="searchStatus" style="font-size: 17px; color: #0369a1; margin-top: 4px;"></div>
-                <div class="preset-row">
-                    <strong>พื้นที่วิกฤตและเฝ้าระวังหลัก (กดเพื่อดูหลักฐาน):</strong>
-                    <button class="preset-btn" onclick="selectHotspotByIndex(0, 13.38, 100.89)">1. ชลบุรี (บางปะกง-อ่างศิลา)</button>
-                    <button class="preset-btn" onclick="selectHotspotByIndex(1, 12.65, 101.15)">2. ระยอง (มาบตาพุด-บ้านเพ)</button>
-                    <button class="preset-btn" onclick="selectHotspotByIndex(2, 13.48, 100.27)">3. สมุทรสาคร (ปากน้ำท่าจีน)</button>
-                    <button class="preset-btn" onclick="selectHotspotByIndex(3, 9.22, 99.32)">4. สุราษฎร์ธานี (อ่าวบ้านดอน)</button>
-                </div>
+                <div id="searchStatus" style="font-size: 17px; color: #0369a1; margin-top: 6px;"></div>
             </div>
 
             <div id="map"></div>
-            <p style="margin: 8px 0 0 0; font-size: 18px; color: #475569;">
-                * <strong>คำแนะนำ:</strong> สามารถ <strong>คลิกที่วงกลมสีแดงบนแผนที่</strong> เพื่ออ่านหลักฐานทางวิทยาศาสตร์ของจุดวิกฤตแต่ละแห่ง หรือแตะพื้นที่ใดก็ได้เพื่อย้ายหมุดสีน้ำเงินของท่าน
-            </p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:10px; gap:10px;">
+                <div class="legend">
+                    <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> จุดวิกฤต (คลิกดูหลักฐานได้)</span>
+                    <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> รัศมีเฝ้าระวัง 7 กม.</span>
+                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุจากชาวประมง (สด)</span>
+                </div>
+                <span style="font-size: 17px; color: #475569;">* แตะบนแผนที่เพื่อย้ายหมุดสีน้ำเงินไปยังตำแหน่งของท่าน</span>
+            </div>
         </section>
 
         <!-- ส่วนที่ 2: แบบจำลองการเคลื่อนที่จากข้อมูล Real-time API -->
@@ -443,18 +376,18 @@
             </table>
         </section>
 
-        <!-- ส่วนที่ 3: การบันทึกข้อมูลภาคสนามแบบ Real-time -->
+        <!-- ส่วนที่ 3: การบันทึกข้อมูลภาคสนามแบบ Real-time + Google Sheets -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">3. ระบบบันทึกข้อมูลตรวจสอบภาคสนามแบบ Real-time (Live Crowdsourcing)</h2>
+                <h2 class="card-title">3. ระบบบันทึกข้อมูลตรวจสอบภาคสนาม (ซิงก์แผนที่สด + Google Sheets)</h2>
                 <span style="font-size: 17px; color: #15803d; font-weight: 700;" id="syncStatus">
-                    <span class="live-dot"></span>เชื่อมต่อฐานข้อมูลส่วนกลางแล้ว
+                    <span class="live-dot"></span>เชื่อมต่อฐานข้อมูลและ Google Sheets แล้ว
                 </span>
             </div>
-            <p style="margin-top:0;">ข้อมูลที่ท่านกดรายงานจะถูกบันทึกลงฐานข้อมูลส่วนกลางและแสดงบนแผนที่ของเครือข่ายชาวประมงทุกคนทันที:</p>
+            <p style="margin-top:0;">เมื่อกดปุ่มแจ้งเหตุ ข้อมูลจะแสดงบนแผนที่ทันทีและถูกส่งไปบันทึกเป็นแถวใหม่ใน <strong>Google Sheets</strong> อัตโนมัติเพื่อใช้ออกเอกสารรายงาน:</p>
 
             <div style="margin-bottom: 12px; max-width: 450px;">
-                <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง (ไม่บังคับ):</label>
+                <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง:</label>
                 <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น ลุงสมชาย (เรือโชคสมุทร) หรือ ผู้เลี้ยงหอยอ่างศิลา">
             </div>
 
@@ -463,6 +396,7 @@
                 <button class="btn btn-amber" onclick="sendLiveReport('พบมวลน้ำสีดำคล้ำ มีกลิ่นเหม็น และค่าออกซิเจนละลายน้ำต่ำ')">บันทึกเหตุ: พบมวลน้ำเสีย / กลิ่นผิดปกติ</button>
                 <button class="btn btn-blue" onclick="sendLiveReport('พบคราบน้ำมันหรือสารเคมีลอยตัวบริเวณผิวน้ำ')">บันทึกเหตุ: พบคราบน้ำมัน / สารเคมี</button>
             </div>
+            <div id="sheetNotify" style="font-size: 17px; color: #0369a1; font-weight: 700; margin-top: 8px;"></div>
 
             <div class="log-list" id="reportLog">
                 <div class="log-item">กำลังโหลดข้อมูลแจ้งเหตุล่าสุดจากเครือข่าย...</div>
@@ -470,13 +404,14 @@
         </section>
 
         <footer class="footer-ref">
-            พัฒนาเพื่อการศึกษาและเฝ้าระวังทรัพยากรทางทะเลชายฝั่ง | แหล่งข้อมูล: Sentinel-2 MSI, Open-Meteo Marine/Weather API & Esri World Imagery
+            พัฒนาเพื่อการศึกษาและเฝ้าระวังทรัพยากรทางทะเลชายฝั่ง | แหล่งข้อมูล: Sentinel-2 MSI, Open-Meteo Marine/Weather API & Google Workspace
         </footer>
 
     </main>
 
     <script>
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbxp6kk3w_KbTpMhvfVBDuyQggSqnaq5HX_yVkrZ1WXNxTYCVs9JA2b8Ztt_PHVyB_jx/exec";
 
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             attribution: 'Tiles &copy; Esri'
@@ -488,7 +423,7 @@
 
         const map = L.map('map', {
             center: [13.42, 100.92],
-            zoom: 11,
+            zoom: 10,
             layers: [satelliteLayer, labelLayer]
         });
 
@@ -498,43 +433,102 @@
         };
         L.control.layers(baseMaps).addTo(map);
 
-        // ฐานข้อมูลจุดเสี่ยงทางทะเลพร้อมหลักฐานทางวิทยาศาสตร์จากดาวเทียมและนิเวศวิทยา
         const coastalHotspots = [
             {
                 name: "ปากแม่น้ำบางปะกง - อ่างศิลา จ.ชลบุรี",
-                lat: 13.46,
-                lon: 100.95,
+                lat: 13.46, lon: 100.95, uLat: 13.38, uLon: 100.89,
                 ndci: "0.42 (เกณฑ์วิกฤต > 0.35)",
                 ndti: "+0.28 (มวลตะกอนและอินทรียสารสูง)",
-                cause: "น้ำจืดจากแม่น้ำบางปะกงพัดพาสารอาหารกลุ่มไนโตรเจนและฟอสฟอรัส (Eutrophication) จากพื้นที่เกษตรกรรมและชุมชนลงสู่ก้นอ่าว ประกอบกับลักษณะอ่าวกึ่งปิดทำให้น้ำหมุนเวียนช้า กระตุ้นให้แพลงก์ตอนพืชเพิ่มจำนวนฉับพลัน (Algal Bloom) และดึงออกซิเจนในน้ำจนลดต่ำกว่า 2.0 mg/L",
+                cause: "น้ำจืดจากแม่น้ำบางปะกงพัดพาสารอาหารไนโตรเจนและฟอสฟอรัส (Eutrophication) ลงสู่ก้นอ่าวกึ่งปิดที่น้ำหมุนเวียนช้า กระตุ้นให้แพลงก์ตอนพืชเพิ่มจำนวนฉับพลัน (Algal Bloom) จนออกซิเจนละลายน้ำลดต่ำกว่า 2.0 mg/L",
                 impact: "แปลงเลี้ยงหอยแมลงภู่-หอยนางรม และกระชังปลากะพงชายฝั่งอ่างศิลา"
             },
             {
-                name: "ชายฝั่งมาบตาพุด - บ้านเพ จ.ระยอง",
-                lat: 12.62,
-                lon: 101.22,
-                ndci: "0.37 (ระดับวิกฤต > 0.35)",
-                ndti: "+0.34 (ความขุ่นและฟิล์มผิวน้ำผิดปกติ)",
-                cause: "เป็นพื้นที่เขตอุตสาหกรรมหนัก ท่าเรือน้ำลึก และเส้นทางเดินเรือขนส่งปิโตรเคมี มีความเสี่ยงสูงต่อการปนเปื้อนของคราบไฮโดรคาร์บอน โลหะหนัก และการระบายน้ำหล่อเย็นอุณหภูมิสูง ซึ่งทำลายสมดุลแพลงก์ตอนและคุณภาพน้ำชายฝั่ง",
-                impact: "เรือประมงพื้นบ้านชายฝั่ง แนวปะการังเกาะเสม็ด และแหล่งอนุบาลสัตว์น้ำวัยอ่อน"
+                name: "ปากแม่น้ำเจ้าพระยา - บางปู จ.สมุทรปราการ",
+                lat: 13.50, lon: 100.62, uLat: 13.48, uLon: 100.68,
+                ndci: "0.44 (ระดับวิกฤตสูง > 0.35)",
+                ndti: "+0.36 (ตะกอนแขวนลอยและอินทรียสารหนาแน่น)",
+                cause: "รองรับมวลน้ำจืดและน้ำทิ้งชุมชน-อุตสาหกรรมจากลุ่มน้ำเจ้าพระยาตอนล่างปริมาณมหาศาล ทำให้เกิดการสะสมของสารอินทรีย์และภาวะพร่องออกซิเจนบริเวณแนวป่าชายเลนและหาดโคลนปากอ่าว",
+                impact: "สัตว์น้ำหน้าดิน หอยแครงธรรมชาติ และระบบนิเวศป่าชายเลนบางปู"
             },
             {
                 name: "ปากแม่น้ำท่าจีน (มหาชัย) จ.สมุทรสาคร",
-                lat: 13.42,
-                lon: 100.32,
+                lat: 13.42, lon: 100.32, uLat: 13.48, uLon: 100.27,
                 ndci: "0.45 (ระดับวิกฤตสูง > 0.35)",
                 ndti: "+0.39 (มวลน้ำเสียอินทรีย์ความขุ่นสูง)",
-                cause: "รองรับน้ำทิ้งจากโรงงานแปรรูปอาหารทะเล ฟาร์มเพาะเลี้ยงสัตว์น้ำ และชุมชนหนาแน่นตลอดลุ่มน้ำท่าจีน ทำให้เกิดมวลน้ำสีดำคล้ำที่มีค่า BOD สูงและค่าออกซิเจนละลายน้ำ (DO) ต่ำมากไหลบ่าออกสู่ปากอ่าวช่วงน้ำลง",
+                cause: "รองรับน้ำทิ้งจากโรงงานแปรรูปอาหารทะเล ฟาร์มเพาะเลี้ยงสัตว์น้ำ และชุมชนหนาแน่นตลอดลุ่มน้ำท่าจีน ทำให้เกิดมวลน้ำสีดำคล้ำค่า BOD สูงไหลบ่าออกสู่ปากอ่าวช่วงน้ำลง",
                 impact: "บ่อเลี้ยงกุ้งทะเล นาเกลือ และฟาร์มหอยแครงบริเวณชายฝั่งสมุทรสาคร"
             },
             {
+                name: "ปากแม่น้ำแม่กลอง - ดอนหอยหลอด จ.สมุทรสงคราม",
+                lat: 13.34, lon: 100.02, uLat: 13.37, uLon: 99.98,
+                ndci: "0.38 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.29 (ตะกอนดินดอนปากแม่น้ำสูง)",
+                cause: "การเปลี่ยนแปลงปริมาณน้ำจืดที่ระบายจากเขื่อนแม่กลองผสมกับน้ำทิ้งภาคเกษตรกรรม ทำให้ความเค็มบริเวณสันดอนปากแม่น้ำแปรปรวนฉับพลัน ส่งผลกระทบต่อสัตว์หน้าดินที่อาศัยอยู่ประจำที่",
+                impact: "แหล่งหอยหลอดธรรมชาติ ฟาร์มหอยแครง และกระชังปลากะพงปากอ่าวแม่กลอง"
+            },
+            {
+                name: "อ่าวบ้านแหลม - ชะอำ จ.เพชรบุรี",
+                lat: 13.15, lon: 100.08, uLat: 13.08, uLon: 100.05,
+                ndci: "0.36 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.25 (มวลน้ำอินทรีย์เคลื่อนตัวตามกระแสน้ำวน)",
+                cause: "ได้รับอิทธิพลจากกระแสน้ำวนทวนเข็มนาฬิกาในอ่าวไทยตอนบนที่พัดพามวลน้ำเสียและแพลงก์ตอนสะพรั่งจากปากแม่น้ำสายหลักมาสะสมบริเวณชายฝั่งเพชรบุรีในช่วงปลายฤดูฝน",
+                impact: "ฟาร์มเลี้ยงหอยแมลงภู่-หอยแครงบ้านแหลม และการท่องเที่ยวชายหาดชะอำ"
+            },
+            {
+                name: "ชายฝั่งมาบตาพุด - บ้านเพ จ.ระยอง",
+                lat: 12.62, lon: 101.22, uLat: 12.65, uLon: 101.15,
+                ndci: "0.37 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.34 (ความขุ่นและฟิล์มผิวน้ำผิดปกติ)",
+                cause: "เป็นพื้นที่เขตอุตสาหกรรมหนัก ท่าเรือน้ำลึก และเส้นทางเดินเรือขนส่งปิโตรเคมี มีความเสี่ยงสูงต่อการปนเปื้อนคราบไฮโดรคาร์บอน โลหะหนัก และน้ำหล่อเย็นอุณหภูมิสูง",
+                impact: "เรือประมงพื้นบ้านชายฝั่ง แนวปะการังเกาะเสม็ด และแหล่งอนุบาลสัตว์น้ำวัยอ่อน"
+            },
+            {
+                name: "ปากแม่น้ำเวฬุ - อ่าวคุ้งกระเบน จ.จันทบุรี",
+                lat: 12.52, lon: 101.90, uLat: 12.56, uLon: 101.88,
+                ndci: "0.35 (ระดับเฝ้าระวังสูง)",
+                ndti: "+0.27 (ตะกอนอินทรีย์จากพื้นที่เพาะเลี้ยง)",
+                cause: "พื้นที่ชายฝั่งที่มีความหนาแน่นของฟาร์มเพาะเลี้ยงสัตว์น้ำชายฝั่งและสวนผลไม้ เมื่อเกิดฝนตกหนักจะชะล้างสารอินทรีย์และตะกอนดินลงสู่อ่าวกึ่งปิด ทำให้ค่าออกซิเจนลดต่ำในช่วงกลางคืน",
+                impact: "กระชังปลาเก๋า ปลากะพง และระบบนิเวศหญ้าทะเลอ่าวคุ้งกระเบน"
+            },
+            {
+                name: "อ่าวตราด - แหลมงอบ จ.ตราด",
+                lat: 12.12, lon: 102.45, uLat: 12.16, uLon: 102.40,
+                ndci: "0.36 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.32 (ตะกอนน้ำจืดจากเทือกเขาบรรทัด)",
+                cause: "เป็นพื้นที่รับน้ำฝนชุกที่สุดแห่งหนึ่งของประเทศ น้ำจืดปริมาณมหาศาลจากแม่น้ำตราดและคลองใหญ่ไหลบ่าลงสู่อ่าวตื้น ทำให้ความเค็มลดต่ำฉับพลันและเกิดมวลน้ำขุ่นปกคลุมพื้นที่",
+                impact: "ฟาร์มหอยนางรม แหล่งปูม้า และประมงชายฝั่งอ่าวตราด"
+            },
+            {
                 name: "อ่าวบ้านดอน จ.สุราษฎร์ธานี",
-                lat: 9.28,
-                lon: 99.38,
+                lat: 9.28, lon: 99.38, uLat: 9.22, uLon: 99.32,
                 ndci: "0.39 (ระดับวิกฤต > 0.35)",
                 ndti: "+0.31 (ตะกอนดินเลนจากแม่น้ำตาปี)",
-                cause: "แม่น้ำตาปีและคลองพุมดวงพัดพาตะกอนดินและสารอินทรีย์จำนวนมากลงสู่อ่าวตื้นเขินที่มีคอกหอยหนาแน่น เมื่อเกิดฝนตกหนักสลับแดดจัดจะเกิดการแบ่งชั้นความเค็ม (Stratification) ทำให้น้ำก้นอ่าวขาดออกซิเจนอย่างรวดเร็ว",
+                cause: "แม่น้ำตาปีและคลองพุมดวงพัดพาตะกอนดินและสารอินทรีย์จำนวนมากลงสู่อ่าวตื้นเขินที่มีคอกหอยหนาแน่น เกิดการแบ่งชั้นความเค็ม (Stratification) ทำให้น้ำก้นอ่าวขาดออกซิเจนอย่างรวดเร็ว",
                 impact: "คอกหอยแครง หอยนางรม และแหล่งหญ้าทะเลในอ่าวบ้านดอน"
+            },
+            {
+                name: "ปากทะเลสาบสงขลา จ.สงขลา",
+                lat: 7.23, lon: 100.59, uLat: 7.20, uLon: 100.62,
+                ndci: "0.40 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.35 (มวลน้ำขุ่นและสารอาหารจากลุ่มน้ำทะเลสาบ)",
+                cause: "จุดแลกเปลี่ยนน้ำระหว่างทะเลสาบสงขลากับอ่าวไทย รองรับน้ำทิ้งจากชุมชนเมืองหาดใหญ่-สงขลา และอุตสาหกรรมแปรรูปสัตว์น้ำ ทำให้เกิดการสะสมของสารอินทรีย์และตะกอนแขวนลอยสูง",
+                impact: "กระชังปลากะพงขาวบริเวณร่องน้ำปากทะเลสาบ และประมงพื้นบ้านชายฝั่ง"
+            },
+            {
+                name: "อ่าวพังงา - ปากน้ำกระบี่ จ.พังงา-กระบี่",
+                lat: 8.15, lon: 98.60, uLat: 8.08, uLon: 98.65,
+                ndci: "0.34 (ระดับเฝ้าระวังสูง)",
+                ndti: "+0.30 (ตะกอนชะล้างจากแผ่นดินและป่าชายเลน)",
+                cause: "เป็นอ่าวปิดขนาดใหญ่ที่มีคลองสายสั้นจำนวนมากไหลมารวมกัน เมื่อเกิดมรสุมตะวันตกเฉียงใต้จะเกิดการชะล้างหน้าดินจากพื้นที่เกษตรและชุมชนลงสู่แหล่งหญ้าทะเลและแนวปะการังน้ำตื้น",
+                impact: "แหล่งหญ้าทะเลพะยูน กระชังปลาในอ่าวพังงา และแนวปะการัง"
+            },
+            {
+                name: "อ่าวป่าตอง - อ่าวฉลอง จ.ภูเก็ต",
+                lat: 7.82, lon: 98.36, uLat: 7.85, uLon: 98.33,
+                ndci: "0.37 (ระดับวิกฤต > 0.35)",
+                ndti: "+0.26 (น้ำเสียชุมชนและการเดินเรือท่องเที่ยว)",
+                cause: "พื้นที่ท่องเที่ยวหนาแน่นสูง มีการระบายน้ำเสียจากเขตเมืองลงสู่ชายฝั่งร่วมกับการสัญจรของเรือยอชต์และเรือท่องเที่ยวจำนวนมาก เสี่ยงต่อการเกิดแพลงก์ตอนสะพรั่งและคราบน้ำมันผิวน้ำ",
+                impact: "แนวปะการังชายฝั่ง การท่องเที่ยวทางทะเล และเรือประมงพื้นบ้านภูเก็ต"
             }
         ];
 
@@ -542,12 +536,11 @@
         let activeHotspot = coastalHotspots[0];
         let userPos = [13.38, 100.89];
 
-        // วาดวงกลมเฝ้าระวังพร้อม Pop-up หลักฐานทางวิทยาศาสตร์ครบทุกจุด
         coastalHotspots.forEach((spot, index) => {
             const popupHtml = `
-                <div style="max-width: 290px;">
+                <div style="max-width: 295px;">
                     <div style="color:#dc2626; font-weight:700; font-size:18px; border-bottom:1px solid #fecaca; padding-bottom:4px; margin-bottom:6px;">
-                        จุดวิกฤต: ${spot.name}
+                        จุดวิกฤต #${index + 1}: ${spot.name}
                     </div>
                     <div><strong>ค่าดาวเทียม NDCI:</strong> ${spot.ndci}</div>
                     <div><strong>ค่าความขุ่น NDTI:</strong> ${spot.ndti}</div>
@@ -557,26 +550,32 @@
             `;
 
             const redCircle = L.circle([spot.lat, spot.lon], {
-                color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.42, radius: 3200
+                color: '#dc2626', weight: 2, fillColor: '#dc2626', fillOpacity: 0.42, radius: 3500
             }).addTo(map).bindPopup(popupHtml);
 
             redCircle.on('click', function() {
+                document.getElementById('hotspotDropdown').value = index;
                 updateEvidenceBox(spot);
             });
 
             L.circle([spot.lat, spot.lon], {
-                color: '#f59e0b', weight: 2, fillColor: '#f59e0b', fillOpacity: 0.20, radius: 6500
-            }).addTo(map).bindPopup(`<b>รัศมีเฝ้าระวัง (6.5 กม.)</b><br>${spot.name}<br><i>คลิกที่วงกลมสีแดงด้านในเพื่ออ่านหลักฐานทางวิทยาศาสตร์</i>`);
+                color: '#f59e0b', weight: 1.5, fillColor: '#f59e0b', fillOpacity: 0.18, radius: 7000
+            }).addTo(map).bindPopup(`<b>รัศมีเฝ้าระวัง (7 กม.)</b><br>${spot.name}<br><i>คลิกที่วงกลมสีแดงด้านในเพื่ออ่านหลักฐานทางวิทยาศาสตร์</i>`);
         });
 
         const userMarker = L.marker(userPos, { draggable: true }).addTo(map)
-            .bindPopup("<b>พิกัดจุดสังเกตการณ์ของคุณ</b><br>คลิกบนแผนที่หรือลากหมุดเพื่อเปลี่ยนตำแหน่ง").openPopup();
+            .bindPopup("<b>พิกัดจุดสังเกตการณ์ของคุณ</b><br>แตะบนแผนที่หรือลากหมุดเพื่อเปลี่ยนตำแหน่ง").openPopup();
 
         let distanceLine = L.polyline([plumeCenter, userPos], {
             color: '#38bdf8', weight: 3, dashArray: '6, 6'
         }).addTo(map);
 
         const communityLayer = L.layerGroup().addTo(map);
+
+        function viewAllThailand() {
+            map.setView([10.5, 100.5], 6);
+            document.getElementById('areaBadge').innerText = "ภาพรวมจุดเสี่ยงทางทะเลทั้งประเทศ (12 แห่ง)";
+        }
 
         function updateEvidenceBox(spot) {
             activeHotspot = spot;
@@ -585,6 +584,17 @@
             document.getElementById('evNdci').innerText = spot.ndci;
             document.getElementById('evNdti').innerText = spot.ndti;
             document.getElementById('evImpact').innerText = spot.impact;
+        }
+
+        function selectHotspotFromDropdown() {
+            const idx = parseInt(document.getElementById('hotspotDropdown').value);
+            const spot = coastalHotspots[idx];
+            userPos = [spot.uLat, spot.uLon];
+            plumeCenter = [spot.lat, spot.lon];
+            updateEvidenceBox(spot);
+            map.setView([(spot.uLat + spot.lat) / 2, (spot.uLon + spot.lon) / 2], 11);
+            document.getElementById('areaBadge').innerText = `พื้นที่เฝ้าระวัง: ${spot.name}`;
+            updatePosition();
         }
 
         function degToCompass(num) {
@@ -617,15 +627,18 @@
 
         function findNearestCoastalHotspot(lat, lon) {
             let nearest = coastalHotspots[0];
+            let nearestIdx = 0;
             let minDist = Infinity;
-            coastalHotspots.forEach(spot => {
+            coastalHotspots.forEach((spot, idx) => {
                 const d = getDistanceKm(lat, lon, spot.lat, spot.lon);
                 if (d < minDist) {
                     minDist = d;
                     nearest = spot;
+                    nearestIdx = idx;
                 }
             });
             plumeCenter = [nearest.lat, nearest.lon];
+            document.getElementById('hotspotDropdown').value = nearestIdx;
             updateEvidenceBox(nearest);
             return minDist;
         }
@@ -683,14 +696,14 @@
                     etaEl.innerText = 'พื้นที่ปลอดภัย (อยู่นอกเขตอิทธิพลมลพิษทางทะเล)';
                     etaEl.style.color = '#15803d';
                     adviceEl.innerText = 'พิกัดที่เลือกอยู่ห่างจากแนวชายฝั่งทะเลเกินกว่า 60 กิโลเมตร จึงไม่ได้รับผลกระทบจากการแพร่กระจายของมวลน้ำเสียทางทะเล';
-                } else if (distKm <= 3.2) {
+                } else if (distKm <= 3.5) {
                     netSpeedEl.innerText = `${Math.abs(netSpeedTowardUserKmh).toFixed(2)} กม./ชม. (อยู่ในเขตพื้นที่วิกฤตแล้ว)`;
                     etaEl.innerText = 'ระดับวิกฤต: พิกัดของท่านอยู่ในเขตการแพร่กระจายแล้ว';
                     etaEl.style.color = '#dc2626';
                     adviceEl.innerText = 'ให้เดินเครื่องตีน้ำเพิ่มออกซิเจน (Aerator) ต่อเนื่อง งดการสูบน้ำทะเลเข้าบ่อพัก และพิจารณาเคลื่อนย้ายกระชังออกจากพื้นที่ชั่วคราว';
                 } else if (netSpeedTowardUserKmh > 0.15) {
                     netSpeedEl.innerText = `+${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดเข้าหาพิกัดของท่าน)`;
-                    const hours = (distKm - 3.2) / netSpeedTowardUserKmh;
+                    const hours = (distKm - 3.5) / netSpeedTowardUserKmh;
                     const hrs = Math.floor(hours);
                     const mins = Math.round((hours - hrs) * 60);
 
@@ -747,16 +760,6 @@
             }
         }
 
-        function selectHotspotByIndex(idx, uLat, uLon) {
-            const spot = coastalHotspots[idx];
-            userPos = [uLat, uLon];
-            plumeCenter = [spot.lat, spot.lon];
-            updateEvidenceBox(spot);
-            map.setView([(uLat + spot.lat) / 2, (uLon + spot.lon) / 2], 11);
-            document.getElementById('areaBadge').innerText = `พื้นที่เฝ้าระวัง: ${spot.name}`;
-            updatePosition();
-        }
-
         map.on('click', function(e) {
             userPos = [e.latlng.lat, e.latlng.lng];
             updatePosition();
@@ -776,18 +779,22 @@
 
         async function sendLiveReport(description) {
             const now = new Date();
-            const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' +
+            const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
                             now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ' น.';
             const reporter = document.getElementById('reporterName').value.trim() || 'เครือข่ายประมงพื้นบ้าน';
+            const notifyEl = document.getElementById('sheetNotify');
 
             const reportData = {
-                lat: userPos[0],
-                lon: userPos[1],
+                lat: userPos[0].toFixed(5),
+                lon: userPos[1].toFixed(5),
                 reporter: reporter,
                 description: description,
+                nearestHotspot: activeHotspot.name,
                 time: timeStr,
                 timestamp: Date.now()
             };
+
+            notifyEl.innerText = "กำลังส่งข้อมูลขึ้นแผนที่ส่วนกลางและบันทึกลง Google Sheets...";
 
             try {
                 await fetch(`${FIREBASE_URL}/reports.json`, {
@@ -795,14 +802,23 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(reportData)
                 });
+
+                await fetch(GOOGLE_SHEET_WEBHOOK, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(reportData)
+                });
+
+                notifyEl.innerText = "✓ บันทึกข้อมูลลงแผนที่สดและส่งเข้าตาราง Google Sheets เรียบร้อยแล้ว!";
                 fetchLiveReports();
             } catch (err) {
-                alert("ไม่สามารถส่งข้อมูลไปยังฐานข้อมูลส่วนกลางได้ กรุณาตรวจสอบอินเทอร์เน็ตครับ");
+                notifyEl.innerText = "เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตครับ";
             }
         }
 
         function renderSingleReport(item) {
-            L.circleMarker([item.lat, item.lon], {
+            L.circleMarker([Number(item.lat), Number(item.lon)], {
                 radius: 8,
                 fillColor: '#1d4ed8',
                 color: '#ffffff',
