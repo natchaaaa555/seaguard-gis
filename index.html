@@ -64,6 +64,41 @@
             border: 1px solid #94a3b8;
         }
 
+        /* แถบแจ้งเตือนความเสี่ยง 3 ระดับสี (Dynamic Alert Banner) */
+        .risk-banner {
+            border-radius: 6px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-weight: 700;
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+        }
+        .risk-safe { background-color: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .risk-warn { background-color: #fef3c7; border-color: #d97706; color: #78350f; }
+        .risk-crit { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        .btn-line-share {
+            background-color: #06c755;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 7px 16px;
+            font-family: inherit;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-line-share:hover { background-color: #05b34c; }
+
         .guide-box {
             background-color: #f0f9ff;
             border: 2px solid #0284c7;
@@ -134,9 +169,9 @@
 
         .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        .search-input, .hotspot-select {
+        .search-input, .hotspot-select, .form-select {
             flex: 1;
-            min-width: 220px;
+            min-width: 200px;
             font-family: inherit;
             font-size: 20px;
             padding: 7px 12px;
@@ -153,11 +188,23 @@
             color: #ffffff;
             border: none;
             border-radius: 4px;
-            padding: 7px 18px;
+            padding: 7px 16px;
             cursor: pointer;
         }
-
         .btn-search:hover { background-color: #1e3a8a; }
+
+        .btn-gps {
+            font-family: inherit;
+            font-size: 19px;
+            font-weight: 700;
+            background-color: #0284c7;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        .btn-gps:hover { background-color: #0369a1; }
 
         .evidence-card {
             background-color: #fef2f2;
@@ -188,13 +235,14 @@
         .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #334155; }
 
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        @media (max-width: 768px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
         .telemetry-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 12px 16px; }
         .telemetry-val { font-size: 22px; font-weight: 700; color: #0369a1; }
 
         label { display: block; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-        input[type="text"].reporter-input {
+        input[type="text"].reporter-input, select.reporter-input {
             width: 100%;
             font-family: inherit;
             font-size: 19px;
@@ -209,7 +257,7 @@
         .result-table th, .result-table td { border: 1px solid var(--border-gray); padding: 10px 14px; text-align: left; }
         .result-table th { background-color: #f1f5f9; color: var(--primary-navy); width: 38%; font-weight: 700; }
 
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
         .btn { font-family: inherit; font-size: 19px; font-weight: 700; padding: 8px 16px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; transition: background-color 0.15s; }
         .btn-red { background-color: #fee2e2; color: #991b1b; border-color: #f87171; }
         .btn-red:hover { background-color: #fecaca; }
@@ -217,7 +265,7 @@
         .btn-amber:hover { background-color: #fde68a; }
         .btn-blue { background-color: #e0f2fe; color: #075985; border-color: #38bdf8; }
         .btn-blue:hover { background-color: #bae6fd; }
-        .btn-overview { background-color: #e2e8f0; color: #0f2942; border-color: #94a3b8; font-size: 17px; padding: 4px 12px; }
+        .btn-overview { background-color: #e2e8f0; color: #0f2942; border-color: #94a3b8; font-size: 17px; padding: 5px 12px; }
 
         .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 320px; overflow-y: auto; }
         .log-item { padding: 8px 12px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; margin-bottom: 8px; font-size: 18px; }
@@ -242,20 +290,31 @@
 
     <main class="container">
 
+        <!-- แถบแจ้งเตือนสถานะความเสี่ยง 3 ระดับสี + ปุ่มแชร์เข้า LINE -->
+        <section class="risk-banner risk-safe" id="topRiskBanner">
+            <div>
+                <div style="font-size: 21px;" id="riskBannerTitle">สถานะพื้นที่พิกัดปัจจุบัน: กำลังประเมินความเสี่ยงจากกระแสน้ำและลมจริง...</div>
+                <div style="font-size: 18px; font-weight: 500;" id="riskBannerSub">เลือกตำแหน่งกระชังปลาหรือกดปุ่มดึงพิกัด GPS เพื่อดูผลการวิเคราะห์ทันที</div>
+            </div>
+            <button class="btn-line-share" onclick="shareToLine()">
+                ส่งแจ้งเตือนเข้ากลุ่ม LINE
+            </button>
+        </section>
+
         <section class="guide-box">
             <h2 class="guide-title">คู่มือการใช้งานฉบับย่อ สำหรับชาวประมงและผู้เลี้ยงสัตว์น้ำชายฝั่ง (ทำตามได้ใน 3 ขั้นตอน)</h2>
             <div class="guide-steps">
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 1 : เลือกหรือค้นหาพื้นที่</span>
-                    <p style="margin:0;">เลือกดู<strong>จุดเสี่ยงวิกฤตทั้ง 12 แห่งทั่วไทย</strong>จากเมนู หรือพิมพ์ชื่อชายหาด/จังหวัดของท่าน แล้ว<strong>แตะบนแผนที่</strong>เพื่อวางหมุดตรงจุดกระชังปลาหรือจุดออกเรือ</p>
+                    <span class="step-num">ขั้นตอนที่ 1 : ระบุพิกัดจุดทำงาน</span>
+                    <p style="margin:0;">กดปุ่ม <strong>ดึงพิกัด GPS ปัจจุบัน</strong> หรือเลือกจุดเสี่ยง 12 แห่งทั่วไทย แล้วแตะบนแผนที่ตรงจุดกระชังปลาหรือจุดออกเรือ</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 2 : ตรวจสอบหลักฐานและเวลา</span>
-                    <p style="margin:0;">อ่านหลักฐานดัชนีดาวเทียมในกรอบสีแดง และดูตารางคำนวณเวลาจาก<strong>กระแสน้ำและลมจริง ณ เวลานั้น</strong>ว่าคราบน้ำเสียจะลอยมาถึงในอีกกี่ชั่วโมง</p>
+                    <span class="step-num">ขั้นตอนที่ 2 : ดูทิศทางน้ำและเวลา</span>
+                    <p style="margin:0;">ดู<strong>ลูกศรทิศทางกระแสน้ำสีเขียว</strong>บนแผนที่ และเช็กตารางเวลาพยากรณ์ว่าคราบน้ำเสียจะลอยมาถึงในอีกกี่ชั่วโมง</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุลง Google Sheets</span>
-                    <p style="margin:0;">หากพบ<strong>น้ำแดง น้ำดำ มีกลิ่นเหม็น หรือคราบน้ำมัน</strong> ให้กรอกชื่อและกดปุ่มแจ้งเหตุ ระบบจะปักหมุดสดและบันทึกลงตาราง <strong>Google Sheets</strong> ทันที</p>
+                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุและแชร์กลุ่ม</span>
+                    <p style="margin:0;">หากพบน้ำเสียหรือปลาลอยหัว ให้เลือกระดับความรุนแรงและกดแจ้งเหตุ ระบบจะปักหมุดสดและบันทึกลง <strong>Google Sheets</strong> ทันที</p>
                 </div>
             </div>
         </section>
@@ -285,8 +344,11 @@
         <!-- ส่วนที่ 1: แผนที่ GIS -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">1. แผนที่แสดงจุดเสี่ยงวิกฤตทางทะเลทั่วประเทศไทย (12 Coastal Risk Zones)</h2>
-                <button class="btn btn-overview" onclick="viewAllThailand()">ดูภาพรวมจุดเสี่ยงทั้งประเทศ</button>
+                <h2 class="card-title">1. แผนที่แสดงจุดเสี่ยงวิกฤตและทิศทางกระแสน้ำ (12 Coastal Risk Zones)</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn-gps" onclick="useMyCurrentGPS()">ดึงพิกัด GPS ปัจจุบันของฉัน</button>
+                    <button class="btn btn-overview" onclick="viewAllThailand()">ดูภาพรวมทั้งประเทศ</button>
+                </div>
             </div>
 
             <div class="search-panel">
@@ -322,9 +384,10 @@
             <div id="map"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:10px; gap:10px;">
                 <div class="legend">
-                    <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> จุดวิกฤต (คลิกดูหลักฐานได้)</span>
+                    <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> จุดวิกฤต</span>
                     <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> รัศมีเฝ้าระวัง 7 กม.</span>
-                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุจากชาวประมง (สด)</span>
+                    <span class="legend-item"><span class="dot" style="background:#10b981;"></span> ทิศทางกระแสน้ำจริง (ลูกศร)</span>
+                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุสด</span>
                 </div>
                 <span style="font-size: 17px; color: #475569;">* แตะบนแผนที่เพื่อย้ายหมุดสีน้ำเงินไปยังตำแหน่งของท่าน</span>
             </div>
@@ -384,11 +447,25 @@
                     <span class="live-dot"></span>เชื่อมต่อฐานข้อมูลและ Google Sheets แล้ว
                 </span>
             </div>
-            <p style="margin-top:0;">เมื่อกดปุ่มแจ้งเหตุ ข้อมูลจะแสดงบนแผนที่ทันทีและถูกส่งไปบันทึกเป็นแถวใหม่ใน <strong>Google Sheets</strong> อัตโนมัติเพื่อใช้ออกเอกสารรายงาน:</p>
+            <p style="margin-top:0;">ระบุรายละเอียดและระดับความรุนแรงของเหตุการณ์ ข้อมูลจะถูกส่งขึ้นแผนที่และบันทึกเป็นแถวใหม่ใน <strong>Google Sheets</strong> ทันที:</p>
 
-            <div style="margin-bottom: 12px; max-width: 450px;">
-                <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง:</label>
-                <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น ลุงสมชาย (เรือโชคสมุทร) หรือ ผู้เลี้ยงหอยอ่างศิลา">
+            <div class="grid-3">
+                <div>
+                    <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง:</label>
+                    <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น ลุงสมชาย (เรือโชคสมุทร)">
+                </div>
+                <div>
+                    <label for="severityLevel">ระดับความรุนแรงของสถานการณ์:</label>
+                    <select id="severityLevel" class="reporter-input">
+                        <option value="ระดับ 1: เฝ้าระวัง (เริ่มพบความผิดปกติ)">ระดับ 1: เฝ้าระวัง (เริ่มพบความผิดปกติ)</option>
+                        <option value="ระดับ 2: ปานกลาง (สัตว์น้ำเริ่มลอยหัว/เครียด)">ระดับ 2: ปานกลาง (สัตว์น้ำเริ่มลอยหัว/เครียด)</option>
+                        <option value="ระดับ 3: วิกฤตเร่งด่วน (สัตว์น้ำตาย/น้ำเสียรุนแรง)">ระดับ 3: วิกฤตเร่งด่วน (สัตว์น้ำตาย/น้ำเสียรุนแรง)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="reporterPhone">เบอร์โทรติดต่อกลับ (สำหรับเจ้าหน้าที่):</label>
+                    <input type="text" id="reporterPhone" class="reporter-input" placeholder="เช่น 081-234-5678 (ไม่บังคับ)">
+                </div>
             </div>
 
             <div class="btn-group">
@@ -535,6 +612,7 @@
         let plumeCenter = [coastalHotspots[0].lat, coastalHotspots[0].lon];
         let activeHotspot = coastalHotspots[0];
         let userPos = [13.38, 100.89];
+        let latestAlertSummary = "";
 
         coastalHotspots.forEach((spot, index) => {
             const popupHtml = `
@@ -570,7 +648,65 @@
             color: '#38bdf8', weight: 3, dashArray: '6, 6'
         }).addTo(map);
 
+        // เลเยอร์ลูกศรชี้ทิศทางกระแสน้ำจริง (Vector Arrow)
+        const vectorLayer = L.layerGroup().addTo(map);
         const communityLayer = L.layerGroup().addTo(map);
+
+        function drawCurrentVectorArrow(lat, lon, directionDeg, speedKnots) {
+            vectorLayer.clearLayers();
+            const lenDeg = 0.085; // ความยาวลูกศรบนแผนที่
+            const rad = (directionDeg * Math.PI) / 180;
+            const endLat = lat + lenDeg * Math.cos(rad);
+            const endLon = lon + (lenDeg * Math.sin(rad)) / Math.cos((lat * Math.PI) / 180);
+
+            // เส้นแกนหลักลูกศร
+            L.polyline([[lat, lon], [endLat, endLon]], {
+                color: '#10b981', weight: 5, opacity: 0.95
+            }).addTo(vectorLayer).bindPopup(`<b>ทิศทางกระแสน้ำจริง:</b> ${degToCompass(directionDeg)} (${Math.round(directionDeg)}°)<br>ความเร็ว: ${speedKnots} นอต`);
+
+            // หัวลูกศรซ้าย-ขวา
+            const headLen = 0.022;
+            const angle1 = ((directionDeg + 150) * Math.PI) / 180;
+            const angle2 = ((directionDeg - 150) * Math.PI) / 180;
+
+            const h1Lat = endLat + headLen * Math.cos(angle1);
+            const h1Lon = endLon + (headLen * Math.sin(angle1)) / Math.cos((endLat * Math.PI) / 180);
+            const h2Lat = endLat + headLen * Math.cos(angle2);
+            const h2Lon = endLon + (headLen * Math.sin(angle2)) / Math.cos((endLat * Math.PI) / 180);
+
+            L.polygon([[endLat, endLon], [h1Lat, h1Lon], [h2Lat, h2Lon]], {
+                color: '#10b981', fillColor: '#10b981', fillOpacity: 1, weight: 2
+            }).addTo(vectorLayer);
+        }
+
+        function useMyCurrentGPS() {
+            const statusEl = document.getElementById('searchStatus');
+            if (!navigator.geolocation) {
+                statusEl.innerText = "เบราว์เซอร์ของคุณไม่รองรับการดึงพิกัด GPS อัตโนมัติครับ";
+                return;
+            }
+            statusEl.innerText = "กำลังค้นหาตำแหน่ง GPS ปัจจุบันของคุณ...";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    userPos = [pos.coords.latitude, pos.coords.longitude];
+                    map.setView(userPos, 12);
+                    document.getElementById('areaBadge').innerText = "ตำแหน่ง GPS ปัจจุบันของคุณ";
+                    statusEl.innerText = `ดึงพิกัด GPS สำเร็จ (${userPos[0].toFixed(4)}° N, ${userPos[1].toFixed(4)}° E)`;
+                    updatePosition();
+                },
+                () => {
+                    statusEl.innerText = "ไม่สามารถเข้าถึง GPS ได้ กรุณากดอนุญาตตำแหน่งที่ตั้งหรือแตะเลือกจุดบนแผนที่แทนครับ";
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        }
+
+        function shareToLine() {
+            const msg = latestAlertSummary ||
+                `แจ้งเตือนเฝ้าระวังคุณภาพน้ำทะเล (SeaGuard GIS)\nพื้นที่ใกล้เคียง: ${activeHotspot.name}\nพิกัดตรวจสอบ: ${userPos[0].toFixed(4)}, ${userPos[1].toFixed(4)}\nดูแผนที่สดได้ที่: ${window.location.href}`;
+            const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(msg)}`;
+            window.open(lineUrl, '_blank');
+        }
 
         function viewAllThailand() {
             map.setView([10.5, 100.5], 6);
@@ -676,6 +812,9 @@
                 const curMs = (curSpeedKmh / 3.6).toFixed(2);
                 const windKnots = (windSpeedKmh * 0.539957).toFixed(1);
 
+                // วาดลูกศรทิศทางกระแสน้ำจริงบนแผนที่
+                drawCurrentVectorArrow(plumeCenter[0], plumeCenter[1], curDir, curKnots);
+
                 document.getElementById('liveCurrentText').innerText = `${curKnots} นอต (${curMs} เมตร/วินาที)`;
                 document.getElementById('liveCurrentDirText').innerText = `กระแสน้ำไหลไปทางทิศ: ${degToCompass(curDir)} (${Math.round(curDir)}°)`;
 
@@ -690,17 +829,26 @@
                 const etaEl = document.getElementById('etaText');
                 const adviceEl = document.getElementById('actionAdvice');
                 const netSpeedEl = document.getElementById('netSpeedText');
+                const banner = document.getElementById('topRiskBanner');
+                const bTitle = document.getElementById('riskBannerTitle');
+                const bSub = document.getElementById('riskBannerSub');
 
                 if (distKm > 60) {
                     netSpeedEl.innerText = `ไม่อยู่ในรัศมีอิทธิพลของกระแสน้ำชายฝั่ง`;
                     etaEl.innerText = 'พื้นที่ปลอดภัย (อยู่นอกเขตอิทธิพลมลพิษทางทะเล)';
                     etaEl.style.color = '#15803d';
                     adviceEl.innerText = 'พิกัดที่เลือกอยู่ห่างจากแนวชายฝั่งทะเลเกินกว่า 60 กิโลเมตร จึงไม่ได้รับผลกระทบจากการแพร่กระจายของมวลน้ำเสียทางทะเล';
+                    banner.className = 'risk-banner risk-safe';
+                    bTitle.innerText = 'สถานะ: ปลอดภัย (อยู่นอกรัศมีมลพิษทางทะเล)';
+                    bSub.innerText = `พิกัดห่างจากจุดเสี่ยง ${activeHotspot.name} มากกว่า 60 กม.`;
                 } else if (distKm <= 3.5) {
                     netSpeedEl.innerText = `${Math.abs(netSpeedTowardUserKmh).toFixed(2)} กม./ชม. (อยู่ในเขตพื้นที่วิกฤตแล้ว)`;
                     etaEl.innerText = 'ระดับวิกฤต: พิกัดของท่านอยู่ในเขตการแพร่กระจายแล้ว';
                     etaEl.style.color = '#dc2626';
                     adviceEl.innerText = 'ให้เดินเครื่องตีน้ำเพิ่มออกซิเจน (Aerator) ต่อเนื่อง งดการสูบน้ำทะเลเข้าบ่อพัก และพิจารณาเคลื่อนย้ายกระชังออกจากพื้นที่ชั่วคราว';
+                    banner.className = 'risk-banner risk-crit';
+                    bTitle.innerText = `ระดับวิกฤต: พิกัดของท่านอยู่ในเขตพื้นที่เสี่ยง ${activeHotspot.name}`;
+                    bSub.innerText = 'คำแนะนำเร่งด่วน: เปิดเครื่องตีน้ำเพิ่มออกซิเจนต่อเนื่อง และงดสูบน้ำทะเลเข้าบ่อพักทันที';
                 } else if (netSpeedTowardUserKmh > 0.15) {
                     netSpeedEl.innerText = `+${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดเข้าหาพิกัดของท่าน)`;
                     const hours = (distKm - 3.5) / netSpeedTowardUserKmh;
@@ -711,18 +859,28 @@
                         etaEl.innerText = `เคลื่อนตัวช้ามาก (คาดว่าจะใช้เวลามากกว่า 48 ชั่วโมง)`;
                         etaEl.style.color = '#15803d';
                         adviceEl.innerText = 'กระแสน้ำพัดเข้าหาฝั่งในอัตราต่ำมาก สามารถประกอบกิจกรรมการประมงได้ตามปกติและติดตามประกาศต่อเนื่อง';
+                        banner.className = 'risk-banner risk-safe';
+                        bTitle.innerText = `สถานะ: ปกติ (มวลน้ำเคลื่อนตัวช้า > 48 ชม.)`;
+                        bSub.innerText = `จุดเฝ้าระวังใกล้เคียง: ${activeHotspot.name} (ห่าง ${distKm.toFixed(1)} กม.)`;
                     } else {
                         etaEl.innerText = `คาดว่าขอบมวลน้ำจะเคลื่อนตัวถึงภายใน ${hrs} ชั่วโมง ${mins} นาที`;
                         etaEl.style.color = '#d97706';
                         adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดในบ่อพักก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
+                        banner.className = 'risk-banner risk-warn';
+                        bTitle.innerText = `เฝ้าระวัง: คาดว่ามวลน้ำเสียจะเคลื่อนถึงในอีก ${hrs} ชม. ${mins} นาที`;
+                        bSub.innerText = `กระแสน้ำพัดมาจาก ${activeHotspot.name} ความเร็ว ${netSpeedTowardUserKmh.toFixed(2)} กม./ชม.`;
                     }
                 } else {
                     netSpeedEl.innerText = `${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดออกห่าง/ขนานจุดสังเกตการณ์)`;
                     etaEl.innerText = 'สภาวะปลอดภัย: กระแสน้ำและลมจริงในขณะนี้พัดมวลน้ำออกห่างจากพิกัดของท่าน';
                     etaEl.style.color = '#15803d';
                     adviceEl.innerText = 'สามารถประกอบกิจกรรมการประมงและสูบน้ำชายฝั่งได้ตามปกติ';
+                    banner.className = 'risk-banner risk-safe';
+                    bTitle.innerText = `สถานะ: ปลอดภัย (กระแสน้ำและลมพัดออกห่างจุดสังเกตการณ์)`;
+                    bSub.innerText = `จุดเฝ้าระวังใกล้เคียง: ${activeHotspot.name} (ห่าง ${distKm.toFixed(1)} กม.)`;
                 }
 
+                latestAlertSummary = `🌊 รายงาน SeaGuard GIS\n${bTitle.innerText}\n📍 พิกัด: ${userPos[0].toFixed(4)}°N, ${userPos[1].toFixed(4)}°E\n🧭 กระแสน้ำ: ${curKnots} นอต ทิศ${degToCompass(curDir)}\n💡 คำแนะนำ: ${adviceEl.innerText}\n🔗 ดูแผนที่สด: ${window.location.href}`;
                 statusBadge.innerHTML = '<span class="live-dot"></span>อัปเดตข้อมูลกระแสน้ำและลมสดแล้ว';
             } catch (err) {
                 statusBadge.innerHTML = '<span style="color:#dc2626;">● ไม่สามารถเชื่อมต่อ API สภาพอากาศได้</span>';
@@ -781,14 +939,19 @@
             const now = new Date();
             const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
                             now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ' น.';
-            const reporter = document.getElementById('reporterName').value.trim() || 'เครือข่ายประมงพื้นบ้าน';
+            const baseReporter = document.getElementById('reporterName').value.trim() || 'เครือข่ายประมงพื้นบ้าน';
+            const phone = document.getElementById('reporterPhone').value.trim();
+            const severity = document.getElementById('severityLevel').value;
             const notifyEl = document.getElementById('sheetNotify');
+
+            const fullReporter = phone ? `${baseReporter} (โทร: ${phone})` : baseReporter;
+            const fullDescription = `[${severity}] ${description}`;
 
             const reportData = {
                 lat: userPos[0].toFixed(5),
                 lon: userPos[1].toFixed(5),
-                reporter: reporter,
-                description: description,
+                reporter: fullReporter,
+                description: fullDescription,
                 nearestHotspot: activeHotspot.name,
                 time: timeStr,
                 timestamp: Date.now()
