@@ -375,8 +375,47 @@
         .btn-blue:hover { background-color: #bae6fd; }
         .btn-overview { background-color: #e2e8f0; color: #0f2942; border-color: #94a3b8; font-size: 17px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 700; }
 
-        .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 420px; overflow-y: auto; }
-        .log-item { padding: 10px 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; font-size: 19px; }
+        /* ปุ่มลบข้อมูล */
+        .btn-delete-item {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 4px;
+            padding: 3px 10px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .btn-delete-item:hover { background-color: #fecaca; }
+
+        .btn-clear-all {
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #f87171;
+            border-radius: 4px;
+            padding: 4px 12px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-clear-all:hover { background-color: #fee2e2; }
+
+        .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 440px; overflow-y: auto; }
+        .log-item {
+            padding: 10px 14px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 19px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
         .log-photo { max-width: 240px; max-height: 160px; border-radius: 4px; border: 1px solid #cbd5e1; margin-top: 6px; display: block; }
         .live-dot { display: inline-block; width: 10px; height: 10px; background-color: #16a34a; border-radius: 50%; margin-right: 6px; }
         .footer-ref { text-align: center; font-size: 17px; color: #475569; margin-top: 24px; padding-bottom: 24px; }
@@ -658,13 +697,16 @@
             <div id="sheetNotify" style="font-size: 17px; color: #0369a1; font-weight: 700; margin-top: 8px;"></div>
         </section>
 
-        <!-- รายการแจ้งเหตุล่าสุดจากเครือข่าย -->
+        <!-- รายการแจ้งเหตุล่าสุดจากเครือข่าย + ปุ่มลบข้อมูล -->
         <section class="card">
             <div class="card-header">
                 <h2 class="card-title">รายงานเหตุการณ์ล่าสุดในพื้นที่ (อัปเดตสด)</h2>
-                <span style="font-size: 17px; color: #15803d; font-weight: 700;">
-                    <span class="live-dot"></span>ออนไลน์
-                </span>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <span style="font-size: 17px; color: #15803d; font-weight: 700;">
+                        <span class="live-dot"></span>ออนไลน์
+                    </span>
+                    <button class="btn-clear-all" onclick="clearAllReports()">ล้างข้อมูลทดสอบทั้งหมด</button>
+                </div>
             </div>
             <div class="log-list" id="reportLog">
                 <div class="log-item">กำลังโหลดข้อมูลแจ้งเหตุล่าสุดจากเครือข่าย...</div>
@@ -680,11 +722,11 @@
     <script>
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
         const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwax_R-OblkkHIJoHykxROQoMmpFR7Y0eSvx8ZP0wkrbAR3sSB98gPO7qWiZAux8sZwmg/exec";
+        const ADMIN_DELETE_PIN = "1234"; // รหัสผ่านสำหรับลบข้อมูล ป้องกันคนนอกกดลบเล่น
 
         let quickPhotoBase64 = "";
         let academicPhotoBase64 = "";
 
-        // ฟังก์ชันย่อรูปภาพอัตโนมัติ (Compress Image) เพื่อแสดงผลรวดเร็วและประหยัดพื้นที่
         function handlePhotoSelect(input, previewId, targetMode) {
             const file = input.files[0];
             const previewEl = document.getElementById(previewId);
@@ -718,7 +760,6 @@
             reader.readAsDataURL(file);
         }
 
-        // ฟังก์ชันสลับโหมดผู้ใช้งาน vs โหมดวิชาการ
         function setAppMode(mode) {
             const body = document.body;
             const btnUser = document.getElementById('btnModeUser');
@@ -1177,7 +1218,6 @@
             fetchRealTimeOceanAndCalculate();
         }
 
-        // ส่งรายงานจากข้อความที่พิมพ์เองในโหมดผู้ใช้งาน
         function submitCustomUserReport() {
             const text = document.getElementById('quickDetailText').value.trim();
             if (!text) {
@@ -1187,7 +1227,6 @@
             sendQuickUserReport(text);
         }
 
-        // ฟังก์ชันส่งรายงานสำหรับโหมดผู้ใช้งาน
         async function sendQuickUserReport(description) {
             const now = new Date();
             const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
@@ -1242,7 +1281,6 @@
             }
         }
 
-        // ส่งรายงานจากข้อความที่พิมพ์เองในโหมดวิชาการ
         function submitCustomAcademicReport() {
             const text = document.getElementById('academicDetailText').value.trim();
             if (!text) {
@@ -1252,7 +1290,6 @@
             sendLiveReport(text);
         }
 
-        // ฟังก์ชันส่งรายงานละเอียดสำหรับโหมดวิชาการ
         async function sendLiveReport(description) {
             const now = new Date();
             const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
@@ -1312,7 +1349,44 @@
             }
         }
 
-        function renderSingleReport(item) {
+        // ฟังก์ชันลบรายงานทีละรายการ (ออกจาก Firebase และแผนที่สด)
+        async function deleteSingleReport(firebaseKey) {
+            const pin = prompt("กรอกรหัสผ่านผู้ดูแลระบบเพื่อลบรายการนี้ (รหัสเริ่มต้น: 1234):");
+            if (pin === null) return;
+            if (pin !== ADMIN_DELETE_PIN) {
+                alert("รหัสผ่านไม่ถูกต้องครับ");
+                return;
+            }
+            try {
+                await fetch(`${FIREBASE_URL}/reports/${firebaseKey}.json`, {
+                    method: 'DELETE'
+                });
+                fetchLiveReports();
+            } catch (err) {
+                alert("เกิดข้อผิดพลาดในการลบข้อมูล กรุณาลองใหม่ครับ");
+            }
+        }
+
+        // ฟังก์ชันล้างรายการทดสอบทั้งหมด
+        async function clearAllReports() {
+            const pin = prompt("กรอกรหัสผ่านผู้ดูแลระบบเพื่อล้างข้อมูลทั้งหมด (รหัสเริ่มต้น: 1234):");
+            if (pin === null) return;
+            if (pin !== ADMIN_DELETE_PIN) {
+                alert("รหัสผ่านไม่ถูกต้องครับ");
+                return;
+            }
+            if (!confirm("ยืนยันการลบข้อมูลรายงานทั้งหมดออกจากหน้าเว็บและแผนที่สดใช่หรือไม่?")) return;
+            try {
+                await fetch(`${FIREBASE_URL}/reports.json`, {
+                    method: 'DELETE'
+                });
+                fetchLiveReports();
+            } catch (err) {
+                alert("เกิดข้อผิดพลาดในการล้างข้อมูลครับ");
+            }
+        }
+
+        function renderSingleReport(firebaseKey, item) {
             const photoPopupHtml = item.photo ? `<br><img src="${item.photo}" style="max-width:200px; border-radius:4px; margin-top:6px;">` : '';
             L.circleMarker([Number(item.lat), Number(item.lon)], {
                 radius: 8,
@@ -1326,7 +1400,14 @@
             const entry = document.createElement('div');
             entry.className = 'log-item';
             const photoLogHtml = item.photo ? `<img src="${item.photo}" class="log-photo" alt="ภาพถ่ายรายงาน">` : '';
-            entry.innerHTML = `<strong>[${item.time}] ${item.reporter} (พิกัด ${Number(item.lat).toFixed(3)}° N, ${Number(item.lon).toFixed(3)}° E):</strong> ${item.description}${photoLogHtml}`;
+
+            entry.innerHTML = `
+                <div style="flex:1;">
+                    <strong>[${item.time}] ${item.reporter} (พิกัด ${Number(item.lat).toFixed(3)}° N, ${Number(item.lon).toFixed(3)}° E):</strong> ${item.description}
+                    ${photoLogHtml}
+                </div>
+                <button class="btn-delete-item" onclick="deleteSingleReport('${firebaseKey}')">ลบ</button>
+            `;
             log.appendChild(entry);
         }
 
@@ -1340,10 +1421,10 @@
                 log.innerHTML = '';
 
                 if (data) {
-                    const reports = Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-                    reports.forEach(item => renderSingleReport(item));
+                    const entries = Object.entries(data).sort((a, b) => (b[1].timestamp || 0) - (a[1].timestamp || 0));
+                    entries.forEach(([key, item]) => renderSingleReport(key, item));
                 } else {
-                    log.innerHTML = '<div class="log-item">ยังไม่มีรายงานเหตุการณ์ในระบบ เป็นคนแรกที่ปักหมุดแจ้งเตือนในพื้นที่ของคุณได้เลยครับ</div>';
+                    log.innerHTML = '<div class="log-item" style="display:block;">ยังไม่มีรายงานเหตุการณ์ในระบบ เป็นคนแรกที่ปักหมุดแจ้งเตือนในพื้นที่ของคุณได้เลยครับ</div>';
                 }
             } catch (err) {
                 console.error("Error fetching live reports:", err);
