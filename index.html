@@ -411,7 +411,7 @@
 
     <script>
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
-        const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwMm3Ww8F_0R_Vlkt8fi49f6elkmJVL8RWIr_P46uo8tPrXMEISMcgiToB0GJ9B_UzMmA/exec";
+        const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwax_R-OblkkHIJoHykxROQoMmpFR7Y0eSvx8ZP0wkrbAR3sSB98gPO7qWiZAux8sZwmg/exec";
 
         const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             attribution: 'Tiles &copy; Esri'
@@ -803,11 +803,11 @@
                     body: JSON.stringify(reportData)
                 });
 
+                const formBody = new URLSearchParams(reportData);
                 await fetch(GOOGLE_SHEET_WEBHOOK, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(reportData)
+                    body: formBody
                 });
 
                 notifyEl.innerText = "✓ บันทึกข้อมูลลงแผนที่สดและส่งเข้าตาราง Google Sheets เรียบร้อยแล้ว!";
