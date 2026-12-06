@@ -29,30 +29,31 @@
             transition: font-size 0.2s ease;
         }
 
-        /* การปรับแต่งสำหรับโหมดชาวประมง / ผู้สูงอายุ (Universal Design) */
-        body.fisherman-mode {
-            font-size: 24px;
+        /* การปรับแต่งสำหรับโหมดผู้ใช้งาน (Universal Design) */
+        body.user-mode {
+            font-size: 23px;
             line-height: 1.6;
         }
-        body.fisherman-mode .academic-only {
+        body.user-mode .academic-only {
             display: none !important;
         }
-        body.fisherman-mode .btn {
-            font-size: 23px;
-            padding: 14px 20px;
+        body.user-mode .btn {
+            font-size: 22px;
+            padding: 12px 18px;
             width: 100%;
             margin-bottom: 6px;
         }
-        body.fisherman-mode .btn-gps,
-        body.fisherman-mode .btn-line-share {
-            font-size: 22px;
+        body.user-mode .btn-gps,
+        body.user-mode .btn-line-share {
+            font-size: 21px;
             padding: 12px 18px;
         }
-        body.fisherman-mode input[type="text"].reporter-input,
-        body.fisherman-mode select.reporter-input,
-        body.fisherman-mode .hotspot-select,
-        body.fisherman-mode .search-input {
-            font-size: 23px;
+        body.user-mode input[type="text"].reporter-input,
+        body.user-mode textarea.reporter-input,
+        body.user-mode select.reporter-input,
+        body.user-mode .hotspot-select,
+        body.user-mode .search-input {
+            font-size: 22px;
             padding: 10px 14px;
         }
 
@@ -82,7 +83,7 @@
         .header-title { margin: 0; font-size: 26px; font-weight: 700; }
         .header-subtitle { margin: 0; font-size: 18px; color: #cbd5e1; }
 
-        /* แถบสลับโหมดผู้ใช้งาน (Mode Switcher Bar) */
+        /* แถบสลับโหมดผู้ใช้งาน */
         .mode-switcher-bar {
             background-color: #ffffff;
             border: 2px solid #0284c7;
@@ -107,7 +108,7 @@
             font-family: inherit;
             font-size: 20px;
             font-weight: 700;
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 6px;
             cursor: pointer;
             border: 2px solid #cbd5e1;
@@ -116,7 +117,7 @@
             transition: all 0.2s;
         }
 
-        .mode-btn.active-fisherman {
+        .mode-btn.active-user {
             background-color: #0284c7;
             color: #ffffff;
             border-color: #0369a1;
@@ -138,7 +139,7 @@
             border: 1px solid #94a3b8;
         }
 
-        /* แถบแจ้งเตือนความเสี่ยง 3 ระดับสี (Dynamic Alert Banner) */
+        /* แถบแจ้งเตือนความเสี่ยง 3 ระดับสี */
         .risk-banner {
             border-radius: 6px;
             padding: 16px 20px;
@@ -173,8 +174,8 @@
         }
         .btn-line-share:hover { background-color: #05b34c; }
 
-        /* กล่องปุ่มด่วนสำหรับชาวประมง (แสดงเฉพาะโหมดชาวประมง) */
-        .fisherman-quick-box {
+        /* กล่องทำรายการด่วน (แสดงเฉพาะโหมดผู้ใช้งาน) */
+        .user-quick-box {
             display: none;
             background-color: #ffffff;
             border: 2px solid #0284c7;
@@ -182,7 +183,7 @@
             padding: 18px;
             margin-bottom: 20px;
         }
-        body.fisherman-mode .fisherman-quick-box {
+        body.user-mode .user-quick-box {
             display: block;
         }
 
@@ -329,15 +330,33 @@
         .telemetry-val { font-size: 22px; font-weight: 700; color: #0369a1; }
 
         label { display: block; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-        input[type="text"].reporter-input, select.reporter-input {
+        input[type="text"].reporter-input, textarea.reporter-input, select.reporter-input {
             width: 100%;
             font-family: inherit;
             font-size: 19px;
-            padding: 6px 10px;
+            padding: 8px 12px;
             border: 1px solid #94a3b8;
             border-radius: 4px;
             background-color: #ffffff;
             box-sizing: border-box;
+        }
+
+        .photo-upload-box {
+            border: 2px dashed #94a3b8;
+            border-radius: 6px;
+            padding: 12px;
+            background-color: #ffffff;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            margin-top: 8px;
+            display: none;
         }
 
         .result-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 19px; }
@@ -346,6 +365,8 @@
 
         .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
         .btn { font-family: inherit; font-size: 19px; font-weight: 700; padding: 10px 16px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; transition: background-color 0.15s; }
+        .btn-primary { background-color: var(--primary-navy); color: #ffffff; border-color: var(--primary-navy); }
+        .btn-primary:hover { background-color: #1e3a8a; }
         .btn-red { background-color: #fee2e2; color: #991b1b; border-color: #f87171; }
         .btn-red:hover { background-color: #fecaca; }
         .btn-amber { background-color: #fef3c7; color: #92400e; border-color: #fbbf24; }
@@ -354,14 +375,15 @@
         .btn-blue:hover { background-color: #bae6fd; }
         .btn-overview { background-color: #e2e8f0; color: #0f2942; border-color: #94a3b8; font-size: 17px; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 700; }
 
-        .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 320px; overflow-y: auto; }
-        .log-item { padding: 8px 12px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; margin-bottom: 8px; font-size: 18px; }
+        .log-list { margin-top: 14px; border-top: 1px solid var(--border-gray); padding-top: 10px; max-height: 420px; overflow-y: auto; }
+        .log-item { padding: 10px 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; font-size: 19px; }
+        .log-photo { max-width: 240px; max-height: 160px; border-radius: 4px; border: 1px solid #cbd5e1; margin-top: 6px; display: block; }
         .live-dot { display: inline-block; width: 10px; height: 10px; background-color: #16a34a; border-radius: 50%; margin-right: 6px; }
         .footer-ref { text-align: center; font-size: 17px; color: #475569; margin-top: 24px; padding-bottom: 24px; }
         .leaflet-popup-content { font-family: 'Sarabun', sans-serif; font-size: 17px; line-height: 1.4; }
     </style>
 </head>
-<body class="fisherman-mode">
+<body class="user-mode">
 
     <header class="academic-header">
         <div class="header-inner">
@@ -377,15 +399,15 @@
 
     <main class="container">
 
-        <!-- แถบปุ่มสลับโหมดผู้ใช้งาน (Universal Design Switcher) -->
+        <!-- แถบปุ่มสลับโหมด -->
         <section class="mode-switcher-bar">
             <div style="font-weight: 700; color: #0f2942;">เลือกรูปแบบหน้าจอ:</div>
             <div class="mode-btn-group">
-                <button class="mode-btn active-fisherman" id="btnModeFisherman" onclick="setAppMode('fisherman')">
-                    โหมดชาวประมง (ตัวใหญ่ ใช้งานง่าย)
+                <button class="mode-btn active-user" id="btnModeUser" onclick="setAppMode('user')">
+                    โหมดผู้ใช้งาน
                 </button>
                 <button class="mode-btn" id="btnModeAcademic" onclick="setAppMode('academic')">
-                    โหมดวิชาการ / เจ้าหน้าที่ (ข้อมูลดาวเทียมครบ)
+                    โหมดวิชาการ
                 </button>
             </div>
         </section>
@@ -401,26 +423,47 @@
             </button>
         </section>
 
-        <!-- กล่องใช้งานด่วนสำหรับชาวประมง / ผู้สูงอายุ (แสดงเฉพาะโหมดชาวประมง) -->
-        <section class="fisherman-quick-box">
-            <h2 style="margin: 0 0 12px 0; color: #0369a1; font-size: 25px;">ทำรายการด่วนใน 2 ขั้นตอน (สำหรับชาวประมงและผู้เลี้ยงหอย/ปลา)</h2>
+        <!-- กล่องทำรายการด่วนใน 2 ขั้นตอน (แสดงเฉพาะโหมดผู้ใช้งาน) -->
+        <section class="user-quick-box">
+            <h2 style="margin: 0 0 12px 0; color: #0369a1; font-size: 25px;">ทำรายการด่วนใน 2 ขั้นตอน</h2>
             
             <div style="margin-bottom: 16px;">
-                <button class="btn-gps" style="width: 100%; font-size: 23px; padding: 14px;" onclick="useMyCurrentGPS()">
+                <button class="btn-gps" style="width: 100%; font-size: 22px; padding: 14px;" onclick="useMyCurrentGPS()">
                     1. กดเพื่อดึงตำแหน่ง GPS จุดที่ยืนอยู่ตอนนี้
                 </button>
             </div>
 
             <div style="background-color: #f8fafc; padding: 14px; border-radius: 6px; border: 1px solid #cbd5e1;">
-                <div style="font-weight: 700; margin-bottom: 8px; color: #0f2942;">2. หากพบน้ำเสียตรงจุดนี้ กดปุ่มแจ้งเหตุทันที:</div>
-                <input type="text" id="quickReporterName" class="reporter-input" style="margin-bottom: 10px;" placeholder="พิมพ์ชื่อ หรือ ชื่อเรือ (ไม่พิมพ์ก็ได้)">
-                <button class="btn btn-red" onclick="sendQuickFishermanReport('พบน้ำเปลี่ยนสี / น้ำแดง / ขี้ปลาวาฬ')">
+                <div style="font-weight: 700; margin-bottom: 10px; color: #0f2942;">2. กรอกรายละเอียดและแนบรูปภาพเหตุการณ์:</div>
+                
+                <div style="margin-bottom: 10px;">
+                    <label for="quickReporterName">ชื่อผู้แจ้ง (ไม่ระบุก็ได้):</label>
+                    <input type="text" id="quickReporterName" class="reporter-input" placeholder="เช่น สมชาย / เรือโชคสมุทร">
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <label for="quickDetailText">รายละเอียดสิ่งที่พบ:</label>
+                    <textarea id="quickDetailText" rows="2" class="reporter-input" placeholder="พิมพ์อธิบายสิ่งที่พบ เช่น น้ำเปลี่ยนเป็นสีแดง มีกลิ่นเหม็น หรือเลือกกดปุ่มลัดด้านล่าง..."></textarea>
+                </div>
+
+                <div class="photo-upload-box">
+                    <label for="quickPhotoInput" style="color: #0369a1; cursor: pointer;">แนบรูปภาพถ่ายหน้างาน (ไม่บังคับ):</label>
+                    <input type="file" id="quickPhotoInput" accept="image/*" style="font-size: 18px; width: 100%; margin-top: 4px;" onchange="handlePhotoSelect(this, 'quickPreviewImg', 'quick')">
+                    <img id="quickPreviewImg" class="preview-img" alt="ตัวอย่างรูปภาพที่แนบ">
+                </div>
+
+                <button class="btn btn-primary" onclick="submitCustomUserReport()">
+                    ส่งแจ้งเหตุตามรายละเอียดที่พิมพ์ด้านบน
+                </button>
+
+                <div style="margin-top: 12px; font-size: 19px; font-weight: 700; color: #475569;">หรือกดปุ่มลัดแจ้งเหตุทันที:</div>
+                <button class="btn btn-red" onclick="sendQuickUserReport('พบน้ำเปลี่ยนสี / น้ำแดง / ขี้ปลาวาฬ')">
                     แจ้งเหตุ: พบน้ำแดง / น้ำเปลี่ยนสี
                 </button>
-                <button class="btn btn-amber" onclick="sendQuickFishermanReport('พบน้ำเสียสีดำคล้ำ / มีกลิ่นเหม็น / ปลาลอยหัว')">
+                <button class="btn btn-amber" onclick="sendQuickUserReport('พบน้ำเสียสีดำคล้ำ / มีกลิ่นเหม็น / ปลาลอยหัว')">
                     แจ้งเหตุ: พบน้ำดำเหม็น / ปลาเริ่มลอยหัว
                 </button>
-                <button class="btn btn-blue" onclick="sendQuickFishermanReport('พบคราบน้ำมันลอยผิวน้ำ')">
+                <button class="btn btn-blue" onclick="sendQuickUserReport('พบคราบน้ำมันลอยผิวน้ำ')">
                     แจ้งเหตุ: พบคราบน้ำมันลอยน้ำ
                 </button>
                 <div id="quickSheetNotify" style="font-size: 20px; color: #0369a1; font-weight: 700; margin-top: 8px;"></div>
@@ -429,19 +472,19 @@
 
         <!-- คู่มือการใช้งาน 3 ขั้นตอน (แสดงเฉพาะโหมดวิชาการ) -->
         <section class="guide-box academic-only">
-            <h2 class="guide-title">คู่มือการใช้งานฉบับย่อ สำหรับเจ้าหน้าที่และผู้ประกอบการ (ทำตามได้ใน 3 ขั้นตอน)</h2>
+            <h2 class="guide-title">ขั้นตอนการใช้งานระบบ (3 ขั้นตอน)</h2>
             <div class="guide-steps">
                 <div class="step-item">
                     <span class="step-num">ขั้นตอนที่ 1 : ระบุพิกัดจุดทำงาน</span>
-                    <p style="margin:0;">กดปุ่ม <strong>ดึงพิกัด GPS ปัจจุบัน</strong> หรือเลือกจุดเสี่ยง 12 แห่งทั่วไทย แล้วแตะบนแผนที่ตรงจุดกระชังปลาหรือจุดออกเรือ</p>
+                    <p style="margin:0;">กดปุ่ม <strong>ดึงพิกัด GPS ปัจจุบัน</strong> หรือเลือกจุดเสี่ยง 12 แห่งทั่วไทย แล้วแตะบนแผนที่เพื่อกำหนดตำแหน่ง</p>
                 </div>
                 <div class="step-item">
                     <span class="step-num">ขั้นตอนที่ 2 : ดูทิศทางน้ำและเวลา</span>
-                    <p style="margin:0;">ดู<strong>ลูกศรทิศทางกระแสน้ำสีเขียว</strong>บนแผนที่ และเช็กตารางเวลาพยากรณ์ว่าคราบน้ำเสียจะลอยมาถึงในอีกกี่ชั่วโมง</p>
+                    <p style="margin:0;">ดู<strong>ลูกศรทิศทางกระแสน้ำสีเขียว</strong>บนแผนที่ และตรวจสอบเวลาพยากรณ์การเคลื่อนที่ของมวลน้ำ</p>
                 </div>
                 <div class="step-item">
-                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุและแชร์กลุ่ม</span>
-                    <p style="margin:0;">หากพบน้ำเสียหรือปลาลอยหัว ให้เลือกระดับความรุนแรงและกดแจ้งเหตุ ระบบจะปักหมุดสดและบันทึกลง <strong>Google Sheets</strong> ทันที</p>
+                    <span class="step-num">ขั้นตอนที่ 3 : แจ้งเหตุและบันทึกข้อมูล</span>
+                    <p style="margin:0;">กรอกรายละเอียด แนบรูปภาพ และกดแจ้งเหตุ ระบบจะปักหมุดสดและบันทึกลง <strong>Google Sheets</strong> ทันที</p>
                 </div>
             </div>
         </section>
@@ -514,7 +557,7 @@
                     <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> จุดน้ำเสียวิกฤต</span>
                     <span class="legend-item"><span class="dot" style="background:#f59e0b;"></span> เขตเฝ้าระวัง 7 กม.</span>
                     <span class="legend-item"><span class="dot" style="background:#10b981;"></span> ลูกศรทิศทางน้ำไหล</span>
-                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดที่ชาวบ้านแจ้งเหตุ</span>
+                    <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> จุดแจ้งเหตุสด</span>
                 </div>
                 <span style="font-size: 18px; color: #475569;">* แตะบนแผนที่เพื่อย้ายหมุดสีน้ำเงินไปยังตำแหน่งของท่าน</span>
             </div>
@@ -560,7 +603,7 @@
                     <td id="etaText" style="font-weight:700;">กำลังประมวลผล...</td>
                 </tr>
                 <tr>
-                    <th>ข้อเสนอแนะเชิงปฏิบัติการสำหรับผู้ประกอบการประมง</th>
+                    <th>ข้อเสนอแนะเชิงปฏิบัติการ</th>
                     <td id="actionAdvice">--</td>
                 </tr>
             </table>
@@ -574,12 +617,12 @@
                     <span class="live-dot"></span>เชื่อมต่อฐานข้อมูลและ Google Sheets แล้ว
                 </span>
             </div>
-            <p style="margin-top:0;">ระบุรายละเอียดและระดับความรุนแรงของเหตุการณ์ ข้อมูลจะถูกส่งขึ้นแผนที่และบันทึกเป็นแถวใหม่ใน <strong>Google Sheets</strong> ทันที:</p>
+            <p style="margin-top:0;">ระบุรายละเอียด แนบรูปภาพ และระดับความรุนแรงของเหตุการณ์ ข้อมูลจะถูกส่งขึ้นแผนที่และบันทึกเป็นแถวใหม่ใน <strong>Google Sheets</strong> ทันที:</p>
 
             <div class="grid-3">
                 <div>
-                    <label for="reporterName">ชื่อผู้รายงาน / ชื่อเรือ / กลุ่มประมง:</label>
-                    <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น ลุงสมชาย (เรือโชคสมุทร)">
+                    <label for="reporterName">ชื่อผู้รายงาน / หน่วยงาน:</label>
+                    <input type="text" id="reporterName" class="reporter-input" placeholder="เช่น สมชาย / เจ้าหน้าที่พื้นที่">
                 </div>
                 <div>
                     <label for="severityLevel">ระดับความรุนแรงของสถานการณ์:</label>
@@ -590,12 +633,24 @@
                     </select>
                 </div>
                 <div>
-                    <label for="reporterPhone">เบอร์โทรติดต่อกลับ (สำหรับเจ้าหน้าที่):</label>
-                    <input type="text" id="reporterPhone" class="reporter-input" placeholder="เช่น 081-234-5678 (ไม่บังคับ)">
+                    <label for="reporterPhone">เบอร์โทรติดต่อกลับ (ไม่บังคับ):</label>
+                    <input type="text" id="reporterPhone" class="reporter-input" placeholder="เช่น 081-234-5678">
                 </div>
             </div>
 
+            <div style="margin-top: 12px;">
+                <label for="academicDetailText">รายละเอียดเพิ่มเติม (พิมพ์ระบุเองได้):</label>
+                <textarea id="academicDetailText" rows="2" class="reporter-input" placeholder="พิมพ์รายละเอียดเพิ่มเติม เช่น ลักษณะสีน้ำ กลิ่น หรือสภาพแวดล้อมโดยรอบ..."></textarea>
+            </div>
+
+            <div class="photo-upload-box">
+                <label for="academicPhotoInput" style="color: #0369a1; cursor: pointer;">แนบรูปภาพถ่ายหลักฐาน (ไม่บังคับ):</label>
+                <input type="file" id="academicPhotoInput" accept="image/*" style="font-size: 17px; width: 100%; margin-top: 4px;" onchange="handlePhotoSelect(this, 'academicPreviewImg', 'academic')">
+                <img id="academicPreviewImg" class="preview-img" alt="ตัวอย่างรูปภาพที่แนบ">
+            </div>
+
             <div class="btn-group">
+                <button class="btn btn-primary" onclick="submitCustomAcademicReport()">บันทึกเหตุตามรายละเอียดที่พิมพ์</button>
                 <button class="btn btn-red" onclick="sendLiveReport('พบปรากฏการณ์น้ำเปลี่ยนสี (สีแดง/น้ำตาลเข้ม) และแพลงก์ตอนหนาแน่น')">บันทึกเหตุ: พบน้ำเปลี่ยนสี / ขี้ปลาวาฬ</button>
                 <button class="btn btn-amber" onclick="sendLiveReport('พบมวลน้ำสีดำคล้ำ มีกลิ่นเหม็น และค่าออกซิเจนละลายน้ำต่ำ')">บันทึกเหตุ: พบมวลน้ำเสีย / กลิ่นผิดปกติ</button>
                 <button class="btn btn-blue" onclick="sendLiveReport('พบคราบน้ำมันหรือสารเคมีลอยตัวบริเวณผิวน้ำ')">บันทึกเหตุ: พบคราบน้ำมัน / สารเคมี</button>
@@ -603,10 +658,10 @@
             <div id="sheetNotify" style="font-size: 17px; color: #0369a1; font-weight: 700; margin-top: 8px;"></div>
         </section>
 
-        <!-- รายการแจ้งเหตุล่าสุดจากเครือข่าย (แสดงทั้ง 2 โหมดเพื่อให้ชาวบ้านเห็นความเคลื่อนไหวร่วมกัน) -->
+        <!-- รายการแจ้งเหตุล่าสุดจากเครือข่าย -->
         <section class="card">
             <div class="card-header">
-                <h2 class="card-title">รายงานเหตุการณ์ล่าสุดจากชาวประมงในพื้นที่ (อัปเดตสด)</h2>
+                <h2 class="card-title">รายงานเหตุการณ์ล่าสุดในพื้นที่ (อัปเดตสด)</h2>
                 <span style="font-size: 17px; color: #15803d; font-weight: 700;">
                     <span class="live-dot"></span>ออนไลน์
                 </span>
@@ -626,19 +681,56 @@
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
         const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwax_R-OblkkHIJoHykxROQoMmpFR7Y0eSvx8ZP0wkrbAR3sSB98gPO7qWiZAux8sZwmg/exec";
 
-        // ฟังก์ชันสลับโหมดผู้ใช้งาน (โหมดชาวประมง vs โหมดวิชาการ)
+        let quickPhotoBase64 = "";
+        let academicPhotoBase64 = "";
+
+        // ฟังก์ชันย่อรูปภาพอัตโนมัติ (Compress Image) เพื่อแสดงผลรวดเร็วและประหยัดพื้นที่
+        function handlePhotoSelect(input, previewId, targetMode) {
+            const file = input.files[0];
+            const previewEl = document.getElementById(previewId);
+            if (!file) {
+                previewEl.style.display = 'none';
+                if (targetMode === 'quick') quickPhotoBase64 = "";
+                else academicPhotoBase64 = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 500;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.65);
+
+                    previewEl.src = compressed;
+                    previewEl.style.display = 'block';
+                    if (targetMode === 'quick') quickPhotoBase64 = compressed;
+                    else academicPhotoBase64 = compressed;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ฟังก์ชันสลับโหมดผู้ใช้งาน vs โหมดวิชาการ
         function setAppMode(mode) {
             const body = document.body;
-            const btnFish = document.getElementById('btnModeFisherman');
+            const btnUser = document.getElementById('btnModeUser');
             const btnAcad = document.getElementById('btnModeAcademic');
 
-            if (mode === 'fisherman') {
-                body.classList.add('fisherman-mode');
-                btnFish.className = 'mode-btn active-fisherman';
+            if (mode === 'user') {
+                body.classList.add('user-mode');
+                btnUser.className = 'mode-btn active-user';
                 btnAcad.className = 'mode-btn';
             } else {
-                body.classList.remove('fisherman-mode');
-                btnFish.className = 'mode-btn';
+                body.classList.remove('user-mode');
+                btnUser.className = 'mode-btn';
                 btnAcad.className = 'mode-btn active-academic';
             }
             setTimeout(() => { map.invalidateSize(); }, 200);
@@ -1008,14 +1100,14 @@
                     if (hrs > 48) {
                         etaEl.innerText = `เคลื่อนตัวช้ามาก (คาดว่าจะใช้เวลามากกว่า 48 ชั่วโมง)`;
                         etaEl.style.color = '#15803d';
-                        adviceEl.innerText = 'กระแสน้ำพัดเข้าหาฝั่งในอัตราต่ำมาก สามารถประกอบกิจกรรมการประมงได้ตามปกติและติดตามประกาศต่อเนื่อง';
+                        adviceEl.innerText = 'กระแสน้ำพัดเข้าหาฝั่งในอัตราต่ำมาก สามารถดำเนินกิจกรรมทางทะเลได้ตามปกติและติดตามประกาศต่อเนื่อง';
                         banner.className = 'risk-banner risk-safe';
-                        bTitle.innerText = `สถานะ: ปกติ (น้ำไหลช้า ออกเรือและเลี้ยงปลาได้ปกติ)`;
+                        bTitle.innerText = `สถานะ: ปกติ (น้ำไหลช้า ใช้งานพื้นที่ได้ตามปกติ)`;
                         bSub.innerText = `จุดเฝ้าระวังใกล้เคียง: ${activeHotspot.name} (ห่าง ${distKm.toFixed(1)} กม.)`;
                     } else {
                         etaEl.innerText = `คาดว่าขอบมวลน้ำจะเคลื่อนตัวถึงภายใน ${hrs} ชั่วโมง ${mins} นาที`;
                         etaEl.style.color = '#d97706';
-                        adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดในบ่อพักก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
+                        adviceEl.innerText = 'เตรียมสำรองน้ำสะอาดก่อนมวลน้ำเสียเคลื่อนตัวถึง และเฝ้าสังเกตระดับออกซิเจนละลายน้ำ (DO) อย่างใกล้ชิด';
                         banner.className = 'risk-banner risk-warn';
                         bTitle.innerText = `เฝ้าระวัง: คาดว่าน้ำเสียจะลอยมาถึงในอีก ${hrs} ชม. ${mins} นาที`;
                         bSub.innerText = `กระแสน้ำพัดมาจาก ${activeHotspot.name} เตรียมสำรองน้ำสะอาดในบ่อ`;
@@ -1024,7 +1116,7 @@
                     netSpeedEl.innerText = `${netSpeedTowardUserKmh.toFixed(2)} กิโลเมตร/ชั่วโมง (พัดออกห่าง/ขนานจุดสังเกตการณ์)`;
                     etaEl.innerText = 'สภาวะปลอดภัย: กระแสน้ำและลมจริงในขณะนี้พัดมวลน้ำออกห่างจากพิกัดของท่าน';
                     etaEl.style.color = '#15803d';
-                    adviceEl.innerText = 'สามารถประกอบกิจกรรมการประมงและสูบน้ำชายฝั่งได้ตามปกติ';
+                    adviceEl.innerText = 'สามารถดำเนินกิจกรรมและสูบน้ำชายฝั่งได้ตามปกติ';
                     banner.className = 'risk-banner risk-safe';
                     bTitle.innerText = `สถานะ: ปลอดภัย (กระแสน้ำและลมพัดน้ำเสียออกห่างจากจุดนี้)`;
                     bSub.innerText = `จุดเฝ้าระวังใกล้เคียง: ${activeHotspot.name} (ห่าง ${distKm.toFixed(1)} กม.)`;
@@ -1085,20 +1177,32 @@
             fetchRealTimeOceanAndCalculate();
         }
 
-        // ฟังก์ชันส่งรายงานด่วนสำหรับโหมดชาวประมง
-        async function sendQuickFishermanReport(description) {
+        // ส่งรายงานจากข้อความที่พิมพ์เองในโหมดผู้ใช้งาน
+        function submitCustomUserReport() {
+            const text = document.getElementById('quickDetailText').value.trim();
+            if (!text) {
+                document.getElementById('quickSheetNotify').innerText = "กรุณาพิมพ์รายละเอียดสิ่งที่พบ หรือกดปุ่มลัด 3 ปุ่มด้านล่างครับ";
+                return;
+            }
+            sendQuickUserReport(text);
+        }
+
+        // ฟังก์ชันส่งรายงานสำหรับโหมดผู้ใช้งาน
+        async function sendQuickUserReport(description) {
             const now = new Date();
             const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
                             now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ' น.';
-            const reporter = document.getElementById('quickReporterName').value.trim() || 'ชาวประมงในพื้นที่ (โหมดด่วน)';
+            const reporter = document.getElementById('quickReporterName').value.trim() || 'ผู้ใช้งานในพื้นที่';
             const notifyEl = document.getElementById('quickSheetNotify');
+            const hasPhotoNote = quickPhotoBase64 ? " [มีรูปภาพแนบ]" : "";
 
             const reportData = {
                 lat: userPos[0].toFixed(5),
                 lon: userPos[1].toFixed(5),
                 reporter: reporter,
-                description: `[แจ้งเหตุด่วน] ${description}`,
+                description: `${description}${hasPhotoNote}`,
                 nearestHotspot: activeHotspot.name,
+                photo: quickPhotoBase64 || "",
                 time: timeStr,
                 timestamp: Date.now()
             };
@@ -1112,18 +1216,40 @@
                     body: JSON.stringify(reportData)
                 });
 
-                const formBody = new URLSearchParams(reportData);
+                const sheetPayload = {
+                    time: reportData.time,
+                    reporter: reportData.reporter,
+                    description: reportData.description,
+                    lat: reportData.lat,
+                    lon: reportData.lon,
+                    nearestHotspot: reportData.nearestHotspot
+                };
+                const formBody = new URLSearchParams(sheetPayload);
                 await fetch(GOOGLE_SHEET_WEBHOOK, {
                     method: 'POST',
                     mode: 'no-cors',
                     body: formBody
                 });
 
-                notifyEl.innerText = "✓ ส่งแจ้งเหตุเรียบร้อยแล้ว! ข้อมูลขึ้นบนแผนที่และส่งถึงเจ้าหน้าที่แล้วครับ";
+                notifyEl.innerText = "✓ ส่งแจ้งเหตุเรียบร้อยแล้ว! ข้อมูลขึ้นบนแผนที่และบันทึกลงตารางแล้วครับ";
+                document.getElementById('quickDetailText').value = "";
+                document.getElementById('quickPhotoInput').value = "";
+                document.getElementById('quickPreviewImg').style.display = 'none';
+                quickPhotoBase64 = "";
                 fetchLiveReports();
             } catch (err) {
                 notifyEl.innerText = "เกิดข้อผิดพลาด กรุณาลองกดใหม่อีกครั้งครับ";
             }
+        }
+
+        // ส่งรายงานจากข้อความที่พิมพ์เองในโหมดวิชาการ
+        function submitCustomAcademicReport() {
+            const text = document.getElementById('academicDetailText').value.trim();
+            if (!text) {
+                document.getElementById('sheetNotify').innerText = "กรุณาพิมพ์รายละเอียดเพิ่มเติม หรือกดปุ่มบันทึกเหตุประเภทต่างๆ ด้านล่างครับ";
+                return;
+            }
+            sendLiveReport(text);
         }
 
         // ฟังก์ชันส่งรายงานละเอียดสำหรับโหมดวิชาการ
@@ -1131,13 +1257,14 @@
             const now = new Date();
             const timeStr = now.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + ' ' +
                             now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ' น.';
-            const baseReporter = document.getElementById('reporterName').value.trim() || 'เครือข่ายประมงพื้นบ้าน';
+            const baseReporter = document.getElementById('reporterName').value.trim() || 'ผู้รายงานภาคสนาม';
             const phone = document.getElementById('reporterPhone').value.trim();
             const severity = document.getElementById('severityLevel').value;
             const notifyEl = document.getElementById('sheetNotify');
+            const hasPhotoNote = academicPhotoBase64 ? " [มีรูปภาพแนบ]" : "";
 
             const fullReporter = phone ? `${baseReporter} (โทร: ${phone})` : baseReporter;
-            const fullDescription = `[${severity}] ${description}`;
+            const fullDescription = `[${severity}] ${description}${hasPhotoNote}`;
 
             const reportData = {
                 lat: userPos[0].toFixed(5),
@@ -1145,6 +1272,7 @@
                 reporter: fullReporter,
                 description: fullDescription,
                 nearestHotspot: activeHotspot.name,
+                photo: academicPhotoBase64 || "",
                 time: timeStr,
                 timestamp: Date.now()
             };
@@ -1158,7 +1286,15 @@
                     body: JSON.stringify(reportData)
                 });
 
-                const formBody = new URLSearchParams(reportData);
+                const sheetPayload = {
+                    time: reportData.time,
+                    reporter: reportData.reporter,
+                    description: reportData.description,
+                    lat: reportData.lat,
+                    lon: reportData.lon,
+                    nearestHotspot: reportData.nearestHotspot
+                };
+                const formBody = new URLSearchParams(sheetPayload);
                 await fetch(GOOGLE_SHEET_WEBHOOK, {
                     method: 'POST',
                     mode: 'no-cors',
@@ -1166,6 +1302,10 @@
                 });
 
                 notifyEl.innerText = "✓ บันทึกข้อมูลลงแผนที่สดและส่งเข้าตาราง Google Sheets เรียบร้อยแล้ว!";
+                document.getElementById('academicDetailText').value = "";
+                document.getElementById('academicPhotoInput').value = "";
+                document.getElementById('academicPreviewImg').style.display = 'none';
+                academicPhotoBase64 = "";
                 fetchLiveReports();
             } catch (err) {
                 notifyEl.innerText = "เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตครับ";
@@ -1173,18 +1313,20 @@
         }
 
         function renderSingleReport(item) {
+            const photoPopupHtml = item.photo ? `<br><img src="${item.photo}" style="max-width:200px; border-radius:4px; margin-top:6px;">` : '';
             L.circleMarker([Number(item.lat), Number(item.lon)], {
                 radius: 8,
                 fillColor: '#1d4ed8',
                 color: '#ffffff',
                 weight: 2,
                 fillOpacity: 1
-            }).addTo(communityLayer).bindPopup(`<b>ข้อมูลภาคสนาม (${item.time})</b><br>ผู้รายงาน: ${item.reporter}<br>${item.description}`);
+            }).addTo(communityLayer).bindPopup(`<b>ข้อมูลภาคสนาม (${item.time})</b><br>ผู้รายงาน: ${item.reporter}<br>${item.description}${photoPopupHtml}`);
 
             const log = document.getElementById('reportLog');
             const entry = document.createElement('div');
             entry.className = 'log-item';
-            entry.innerHTML = `<strong>[${item.time}] ${item.reporter} (พิกัด ${Number(item.lat).toFixed(3)}° N, ${Number(item.lon).toFixed(3)}° E):</strong> ${item.description}`;
+            const photoLogHtml = item.photo ? `<img src="${item.photo}" class="log-photo" alt="ภาพถ่ายรายงาน">` : '';
+            entry.innerHTML = `<strong>[${item.time}] ${item.reporter} (พิกัด ${Number(item.lat).toFixed(3)}° N, ${Number(item.lon).toFixed(3)}° E):</strong> ${item.description}${photoLogHtml}`;
             log.appendChild(entry);
         }
 
