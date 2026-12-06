@@ -722,7 +722,7 @@
     <script>
         const FIREBASE_URL = "https://seaguard-live-default-rtdb.asia-southeast1.firebasedatabase.app";
         const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbwax_R-OblkkHIJoHykxROQoMmpFR7Y0eSvx8ZP0wkrbAR3sSB98gPO7qWiZAux8sZwmg/exec";
-        const ADMIN_DELETE_PIN = "1234"; // รหัสผ่านสำหรับลบข้อมูล ป้องกันคนนอกกดลบเล่น
+        const ADMIN_DELETE_PIN = "mooauan"; // รหัสผ่านสำหรับลบข้อมูล ป้องกันคนนอกกดลบเล่น
 
         let quickPhotoBase64 = "";
         let academicPhotoBase64 = "";
@@ -1351,7 +1351,7 @@
 
         // ฟังก์ชันลบรายงานทีละรายการ (ออกจาก Firebase และแผนที่สด)
         async function deleteSingleReport(firebaseKey) {
-            const pin = prompt("กรอกรหัสผ่านผู้ดูแลระบบเพื่อลบรายการนี้ (รหัสเริ่มต้น: 1234):");
+            const pin = prompt("กรอกรหัสผ่านผู้ดูแลระบบเพื่อลบรายการนี้ :");
             if (pin === null) return;
             if (pin !== ADMIN_DELETE_PIN) {
                 alert("รหัสผ่านไม่ถูกต้องครับ");
